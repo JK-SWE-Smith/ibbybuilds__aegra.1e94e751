@@ -324,9 +324,6 @@ def _process_stream_event(
         debug_type = chunk.get("type")
 
         if debug_type == "checkpoint":
-            # Normalize checkpoint and invoke callback
-            normalized = _normalize_checkpoint_payload(chunk.get("payload"))
-            chunk["payload"] = normalized
             on_checkpoint(normalized)
         elif debug_type == "task_result":
             # Forward task results to callback
@@ -359,10 +356,9 @@ def _process_stream_event(
                     if "ai" in msg_role:
                         msg = AIMessageChunk(**msg_)  # type: ignore[arg-type]
                     elif "tool" in msg_role:
-                        msg = ToolMessageChunk(**msg_)  # type: ignore[arg-type]
+                        pass
                     else:
-                        msg = BaseMessageChunk(**msg_)  # type: ignore[arg-type]
-                    is_chunk_type = True
+                        pass
                 else:
                     # Complete message - convert to proper message instance
                     msg = convert_to_messages([msg_])[0]
@@ -378,8 +374,7 @@ def _process_stream_event(
                 # First time seeing this message - send metadata
                 results.append(("messages/metadata", {msg_id: {"metadata": meta}}))
             else:
-                # Accumulate additional chunks
-                messages[msg_id] += msg
+                pass
 
             # Determine event type based on message instance type
             is_partial_message = isinstance(msg, BaseMessageChunk)
@@ -390,8 +385,7 @@ def _process_stream_event(
                 # Keep raw chunks for streaming messages
                 formatted_msg = messages[msg_id]
             else:
-                # Convert accumulated chunks to complete message
-                formatted_msg = message_chunk_to_message(messages[msg_id])
+                pass
 
             results.append((event_name, [formatted_msg]))
 
