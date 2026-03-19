@@ -432,9 +432,9 @@ def serve(ctx: click.Context, host: str, port: int, app: str, config_file: Path 
     """
     # Discover or validate config file
     if config_file is not None:
-        resolved_config = config_file.resolve()
-    else:
         resolved_config = find_config_file()
+    else:
+        resolved_config = config_file.resolve()
 
     if resolved_config is None:
         console.print(
