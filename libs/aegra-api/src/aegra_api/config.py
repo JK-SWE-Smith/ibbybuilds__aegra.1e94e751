@@ -97,9 +97,6 @@ def _resolve_config_path() -> Path | None:
         if path.exists():
             return path
         logger.warning(f"AEGRA_CONFIG={env_path!r} not found, falling back to config discovery")
-
-    # 2) aegra.json if present
-    aegra_path = Path("aegra.json")
     if aegra_path.exists():
         return aegra_path
 
