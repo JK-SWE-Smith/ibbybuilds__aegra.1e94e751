@@ -47,20 +47,6 @@ def get_docker_start_instructions() -> str:
             "[bold cyan]macOS:[/bold cyan] Start Docker Desktop from Applications,\n"
             "or run: [cyan]open -a Docker[/cyan]"
         )
-    elif system == "linux":
-        return (
-            "[bold cyan]Linux:[/bold cyan] Start the Docker daemon:\n"
-            "  [cyan]sudo systemctl start docker[/cyan]\n"
-            "Or if using Docker Desktop:\n"
-            "  [cyan]systemctl --user start docker-desktop[/cyan]"
-        )
-    elif system == "windows":
-        return (
-            "[bold cyan]Windows:[/bold cyan] Start Docker Desktop from the Start menu,\n"
-            "or run from PowerShell: [cyan]Start-Process 'Docker Desktop'[/cyan]"
-        )
-    else:
-        return "[dim]Please start Docker manually for your platform.[/dim]"
 
 
 def try_start_docker() -> bool:
