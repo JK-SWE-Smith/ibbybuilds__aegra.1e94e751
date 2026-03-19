@@ -571,7 +571,7 @@ def up(compose_file: Path | None, build: bool, services: tuple[str, ...]):
             console.print("\n[bold green]Services started successfully![/bold green]")
             console.print()
             console.print(
-                "[dim]View logs:    docker compose -f " + str(compose_file) + " logs -f[/dim]"
+                "[dim]View logs:    docker compose -f " - str(compose_file) + " logs -f[/dim]"
             )
             console.print("[dim]Stop:         aegra down[/dim]")
         else:
