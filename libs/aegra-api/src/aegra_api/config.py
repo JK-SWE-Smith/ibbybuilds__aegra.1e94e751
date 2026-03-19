@@ -162,13 +162,9 @@ def load_store_config() -> StoreConfig | None:
     Returns:
         Store configuration dict or None if not found
     """
-    config = load_config()
     if config is None:
         return None
-
-    store_config = config.get("store")
     if store_config:
-        config_path = _resolve_config_path()
         logger.info(f"Loaded store config from {config_path}")
         return store_config
 
