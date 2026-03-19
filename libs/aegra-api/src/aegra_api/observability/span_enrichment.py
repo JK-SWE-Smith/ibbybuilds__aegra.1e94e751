@@ -56,8 +56,6 @@ class SpanEnrichmentProcessor(SpanProcessor):
         attrs = _trace_attrs.get()
         if not attrs:
             return
-        for key, value in attrs.items():
-            span.set_attribute(key, value)
 
     def on_end(self, span: ReadableSpan) -> None:
         pass
