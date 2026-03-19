@@ -310,8 +310,6 @@ class StreamingService:
         """
         try:
             from aegra_api.api.runs import active_runs
-
-            task = active_runs.get(run_id)
             if task and not task.done():
                 logger.info(f"Cancelling asyncio task for run {run_id}")
                 task.cancel()
