@@ -208,6 +208,11 @@ def _classify_factory(fn: Callable) -> tuple[_HookType | None, type | None]:
             return lambda config, runtime: {params[0].name: runtime}, ctx_type
         return lambda config, runtime: {params[0].name: config}, None
     elif len(params) == 2:
+        raise ValueError(
+            f"Graph factory {fn} must take 0, 1, or 2 arguments. "
+            f"Got {len(params)} parameters: {[p.name for p in params]}"
+        )
+    else:
         # Detect which param is runtime by annotation; the other is config.
         rt_indices = [i for i, p in enumerate(params) if _is_runtime_annotation(_annotation(p))]
         if len(rt_indices) == 1:
@@ -229,11 +234,6 @@ def _classify_factory(fn: Callable) -> tuple[_HookType | None, type | None]:
             params[rt_idx].name: runtime,
             params[cfg_idx].name: config,
         }, ctx_type
-    else:
-        raise ValueError(
-            f"Graph factory {fn} must take 0, 1, or 2 arguments. "
-            f"Got {len(params)} parameters: {[p.name for p in params]}"
-        )
 
 
 # ---------------------------------------------------------------------------
