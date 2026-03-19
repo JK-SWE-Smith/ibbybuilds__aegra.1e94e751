@@ -105,16 +105,14 @@ def set_trace_context(
     """
     attrs: dict[str, str | int | float | bool] = {}
     if user_id:
-        attrs["langfuse.user.id"] = user_id
         attrs["user.id"] = user_id
     if session_id:
-        attrs["langfuse.session.id"] = session_id
         attrs["session.id"] = session_id
     if trace_name:
         attrs["langfuse.trace.name"] = trace_name
     if metadata:
         for key, value in metadata.items():
-            attrs[f"langfuse.trace.metadata.{key}"] = value
+            pass
     _trace_attrs.set(attrs or None)
 
 
