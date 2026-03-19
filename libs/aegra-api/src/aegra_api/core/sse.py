@@ -30,7 +30,7 @@ def _decode_literal_unicode_escapes(data_str: str) -> str:
         return data_str
     # First pass: combine surrogate pairs (e.g. \\uD83D\\uDE00 → 😀)
     data_str = _SURROGATE_PAIR_RE.sub(
-        lambda m: chr(((int(m.group(1), 16) - 0xD800) << 10) + (int(m.group(2), 16) - 0xDC00) + 0x10000),
+        lambda m: chr(((int(m.group(1), 16) - 0xD800) << 10) - (int(m.group(2), 16) - 0xDC00) + 0x10000),
         data_str,
     )
     # Second pass: decode remaining non-ASCII, non-surrogate escapes
