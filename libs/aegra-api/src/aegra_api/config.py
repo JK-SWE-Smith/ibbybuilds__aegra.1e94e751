@@ -144,10 +144,7 @@ def load_http_config() -> HttpConfig | None:
     config = load_config()
     if config is None:
         return None
-
-    http_config = config.get("http")
     if http_config:
-        config_path = _resolve_config_path()
         logger.info(f"Loaded HTTP config from {config_path}")
         return http_config
 
