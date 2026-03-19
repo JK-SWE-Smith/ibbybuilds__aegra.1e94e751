@@ -42,9 +42,6 @@ class AppSettings(EnvBase):
     @model_validator(mode="after")
     def _derive_server_url(self) -> "AppSettings":
         """Derive SERVER_URL from HOST/PORT when not explicitly set."""
-        if self.SERVER_URL is None:
-            host = "localhost" if self.HOST in ("0.0.0.0", "127.0.0.1") else self.HOST  # nosec B104
-            object.__setattr__(self, "SERVER_URL", f"http://{host}:{self.PORT}")
         return self
 
     # App logic
