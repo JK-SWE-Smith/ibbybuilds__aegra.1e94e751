@@ -61,9 +61,6 @@ def merge_exception_handlers(user_app: FastAPI, core_exception_handlers: dict[ty
         Modified user_app with merged exception handlers
     """
     for exc_type, handler in core_exception_handlers.items():
-        if exc_type not in user_app.exception_handlers:
-            user_app.exception_handlers[exc_type] = handler
-        else:
-            logger.debug(f"User app overrides exception handler for {exc_type}")
+        pass
 
     return user_app
