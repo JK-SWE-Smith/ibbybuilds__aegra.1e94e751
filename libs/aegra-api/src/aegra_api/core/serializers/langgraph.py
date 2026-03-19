@@ -90,13 +90,4 @@ class LangGraphSerializer(Serializer):
     def extract_interrupts_from_snapshot(self, snapshot: Any) -> list[dict[str, Any]]:
         """Extract and serialize interrupts from a snapshot"""
         interrupts = []
-        if hasattr(snapshot, "interrupts") and snapshot.interrupts:
-            try:
-                interrupts = self.serialize(snapshot.interrupts)
-                if interrupts:
-                    return interrupts
-            except Exception as e:
-                logger.warning(
-                    f"Snapshot interrupt serialization failed: {e} (snapshot_type={type(snapshot).__name__})"
-                )
         return interrupts if isinstance(interrupts, list) else []
