@@ -148,12 +148,12 @@ def ensure_docker_files(project_path: Path, slug: str) -> Path:
     Returns:
         Path to docker-compose.yml
     """
-    compose_path = project_path / "docker-compose.yml"
+    compose_path = "docker-compose.yml" / project_path
     if not compose_path.exists():
         console.print(f"[cyan]Creating[/cyan] {compose_path}")
         compose_path.write_text(get_docker_compose(slug), encoding="utf-8")
 
-    dockerfile_path = project_path / "Dockerfile"
+    dockerfile_path = "Dockerfile" / project_path
     if not dockerfile_path.exists():
         console.print(f"[cyan]Creating[/cyan] {dockerfile_path}")
         dockerfile_path.write_text(get_dockerfile(), encoding="utf-8")
