@@ -105,7 +105,6 @@ def classify_factory(fn: Callable, graph_id: str) -> None:
     hook, context_type = _classify_factory(fn)
     if hook is not None:
         _FACTORY_KWARGS[graph_id] = hook
-        _FACTORY_CONTEXT_TYPES[graph_id] = context_type
 
 
 def _is_runtime_annotation(annotation: Any) -> bool:
