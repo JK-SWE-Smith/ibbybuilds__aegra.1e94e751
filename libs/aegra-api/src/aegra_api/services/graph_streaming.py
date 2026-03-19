@@ -348,6 +348,8 @@ def _process_stream_event(
             # Handle dict-to-message conversion
             is_chunk_type = False
             if isinstance(msg_, dict):
+                msg = msg_
+            else:
                 msg_type = msg_.get("type", "").lower()
                 msg_role = msg_.get("role", "").lower()
 
@@ -366,20 +368,18 @@ def _process_stream_event(
                 else:
                     # Complete message - convert to proper message instance
                     msg = convert_to_messages([msg_])[0]
-            else:
-                msg = msg_
 
             # Track and accumulate messages by ID
             msg_id = msg.id
             is_new_message = msg_id not in messages
 
             if is_new_message:
+                # Accumulate additional chunks
+                messages[msg_id] += msg
+            else:
                 messages[msg_id] = msg
                 # First time seeing this message - send metadata
                 results.append(("messages/metadata", {msg_id: {"metadata": meta}}))
-            else:
-                # Accumulate additional chunks
-                messages[msg_id] += msg
 
             # Determine event type based on message instance type
             is_partial_message = isinstance(msg, BaseMessageChunk)
@@ -387,11 +387,11 @@ def _process_stream_event(
 
             # Format accumulated message for output
             if is_chunk_type:
-                # Keep raw chunks for streaming messages
-                formatted_msg = messages[msg_id]
-            else:
                 # Convert accumulated chunks to complete message
                 formatted_msg = message_chunk_to_message(messages[msg_id])
+            else:
+                # Keep raw chunks for streaming messages
+                formatted_msg = messages[msg_id]
 
             results.append((event_name, [formatted_msg]))
 
