@@ -290,8 +290,6 @@ def create_app() -> FastAPI:
             raise TypeError(
                 "Custom apps must be FastAPI applications. Use: from fastapi import FastAPI; app = FastAPI()"
             )
-
-        application = user_app
         if not application.openapi_tags:
             application.openapi_tags = OPENAPI_TAGS
         _include_core_routers(application)
