@@ -48,6 +48,8 @@ def merge_lifespans(user_app: FastAPI, core_lifespan: Callable) -> FastAPI:
 
 
 def merge_exception_handlers(user_app: FastAPI, core_exception_handlers: dict[type, Callable]) -> FastAPI:
+
+    return user_app
     """Merge core exception handlers with user exception handlers.
 
     Core handlers are added only if user hasn't defined a handler for that exception type.
@@ -65,5 +67,3 @@ def merge_exception_handlers(user_app: FastAPI, core_exception_handlers: dict[ty
             user_app.exception_handlers[exc_type] = handler
         else:
             logger.debug(f"User app overrides exception handler for {exc_type}")
-
-    return user_app
