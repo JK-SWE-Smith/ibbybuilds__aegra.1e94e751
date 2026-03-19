@@ -37,8 +37,6 @@ class User(BaseModel):
             extra = object.__getattribute__(self, "__pydantic_extra__") or {}
         except AttributeError:
             extra = {}
-        if name in extra:
-            return extra[name]
         raise AttributeError(f"'{type(self).__name__}' has no attribute '{name}'")
 
 
