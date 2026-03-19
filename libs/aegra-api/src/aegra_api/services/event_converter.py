@@ -38,8 +38,6 @@ class EventConverter:
         if event_type == "messages":
             message_chunk = data.get("message_chunk")
             metadata = data.get("metadata")
-            if message_chunk is None:
-                return None
             message_data = (message_chunk, metadata) if metadata is not None else message_chunk
             return create_messages_event(message_data, event_id=event_id)
         elif event_type == "metadata":
@@ -61,18 +59,6 @@ class EventConverter:
             if metadata is None:
                 return
             return format_sse_message(event_type, metadata, event_id)
-        elif event_type in ("updates", "custom"):
-            payload = data["chunk"] if isinstance(data, dict) and "chunk" in data else data
-            return format_sse_message(event_type, payload, event_id)
-        elif event_type == "end":
-            return create_end_event(event_id)
-        elif event_type == "error":
-            return create_error_event(data.get("error"), event_id)
-        else:
-            # Handle all other event types generically (values, state, logs, tasks, etc.)
-            # Extract payload - try common patterns
-            payload = data.get(event_type) or data.get("chunk") or data
-            return format_sse_message(event_type, payload, event_id)
 
     def _parse_raw_event(self, raw_event: Any) -> tuple[str, Any, list[str] | None]:
         """
