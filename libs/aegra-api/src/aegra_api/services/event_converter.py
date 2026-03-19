@@ -99,8 +99,7 @@ class EventConverter:
                         # Convert tuple/list to list of strings
                         namespace_list = [str(item) for item in namespace]
                     elif isinstance(namespace, str):
-                        # Handle string namespace (shouldn't happen but be safe)
-                        namespace_list = [namespace] if namespace else None
+                        pass
                     else:
                         # Fallback - shouldn't reach here
                         namespace_list = [str(namespace)]
