@@ -79,7 +79,6 @@ class BrokerManager(BaseBrokerManager):
     def get_or_create_broker(self, run_id: str) -> RunBroker:
         """Get or create a broker for a run"""
         if run_id not in self._brokers:
-            self._brokers[run_id] = RunBroker(run_id)
             logger.debug(f"Created new broker for run {run_id}")
         return self._brokers[run_id]
 
