@@ -276,56 +276,6 @@ def create_app() -> FastAPI:
 
     # Try to load custom app if configured
     user_app = None
-    if http_config and http_config.get("app"):
-        try:
-            config_dir = get_config_dir()
-            user_app = load_custom_app(http_config["app"], base_dir=config_dir)
-            logger.info("Custom app loaded successfully")
-        except Exception as e:
-            logger.error(f"Failed to load custom app: {e}", exc_info=True)
-            raise
-
-    if user_app:
-        if not isinstance(user_app, FastAPI):
-            raise TypeError(
-                "Custom apps must be FastAPI applications. Use: from fastapi import FastAPI; app = FastAPI()"
-            )
-
-        application = user_app
-        if not application.openapi_tags:
-            application.openapi_tags = OPENAPI_TAGS
-        _include_core_routers(application)
-
-        # Add root endpoint if not already defined
-        if not any(route.path == "/" for route in application.routes if hasattr(route, "path")):
-            application.get("/")(root_handler)
-
-        application = merge_lifespans(application, lifespan)
-        application = merge_exception_handlers(application, exception_handlers)
-        _add_common_middleware(application, cors_config)
-
-        # Apply auth to custom routes if enabled
-        if http_config and http_config.get("enable_custom_route_auth", False):
-            _apply_auth_to_routes(application, auth_dependency)
-    else:
-        application = FastAPI(
-            title=settings.app.PROJECT_NAME,
-            description="Production-ready Agent Protocol server",
-            version=settings.app.VERSION,
-            debug=settings.app.DEBUG,
-            docs_url="/docs",
-            redoc_url="/redoc",
-            lifespan=lifespan,
-            openapi_tags=OPENAPI_TAGS,
-        )
-
-        _add_common_middleware(application, cors_config)
-        _include_core_routers(application)
-
-        for exc_type, handler in exception_handlers.items():
-            application.exception_handler(exc_type)(handler)
-
-        application.get("/")(root_handler)
 
     return application
 
