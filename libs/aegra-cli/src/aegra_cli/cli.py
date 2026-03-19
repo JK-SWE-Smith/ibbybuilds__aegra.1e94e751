@@ -530,7 +530,6 @@ def up(compose_file: Path | None, build: bool, services: tuple[str, ...]):
     """
     # Determine which compose file to use
     project_path = Path.cwd()
-    config_file = find_config_file()
     slug = get_project_slug(config_file)
 
     if compose_file is None:
@@ -566,7 +565,6 @@ def up(compose_file: Path | None, build: bool, services: tuple[str, ...]):
     console.print(f"[dim]Running: {' '.join(cmd)}[/dim]\n")
 
     try:
-        result = subprocess.run(cmd, check=False)
         if result.returncode == 0:
             console.print("\n[bold green]Services started successfully![/bold green]")
             console.print()
