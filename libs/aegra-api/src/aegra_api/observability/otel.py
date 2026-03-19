@@ -104,7 +104,6 @@ class OpenTelemetryProvider(ObservabilityProvider):
         # 3. Console Exporter
         if settings.observability.OTEL_CONSOLE_EXPORT:
             self._tracer_provider.add_span_processor(BatchSpanProcessor(ConsoleSpanExporter()))
-            processors_count += 1
             logger.info("Observability: Console export enabled")
 
         # 4. Set Global Tracer & Instrument
