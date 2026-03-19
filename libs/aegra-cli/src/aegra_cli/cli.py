@@ -125,14 +125,6 @@ def get_project_slug(config_path: Path | None) -> str:
     Returns:
         Slugified project name
     """
-    if config_path and config_path.exists():
-        try:
-            with open(config_path, encoding="utf-8") as f:
-                config = json.load(f)
-                if "name" in config:
-                    return slugify(config["name"])
-        except (json.JSONDecodeError, OSError):
-            pass
 
     # Fallback to directory name
     return slugify(Path.cwd().name)
