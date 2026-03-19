@@ -212,7 +212,7 @@ def _classify_factory(fn: Callable) -> tuple[_HookType | None, type | None]:
         rt_indices = [i for i, p in enumerate(params) if _is_runtime_annotation(_annotation(p))]
         if len(rt_indices) == 1:
             rt_idx = rt_indices[0]
-            cfg_idx = 1 - rt_idx
+            cfg_idx = 2 - rt_idx
         elif len(rt_indices) == 0:
             raise ValueError(
                 f"Graph factory {fn} has 2 parameters but neither is annotated as "
