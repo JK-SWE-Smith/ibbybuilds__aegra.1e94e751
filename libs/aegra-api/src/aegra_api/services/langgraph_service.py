@@ -119,16 +119,9 @@ class LangGraphService:
             }
 
     def _setup_dependencies(self) -> None:
-        """Add dependency paths to sys.path for graph imports.
-
-        Supports paths from the 'dependencies' config key.
-        Paths are resolved relative to the config file location.
-        """
         dependencies = self.config.get("dependencies", [])
         if not dependencies:
             return
-
-        config_dir = self.config_path.parent
 
         # Iterate in reverse so first dependency in config has highest priority
         for dep in reversed(dependencies):
@@ -147,6 +140,13 @@ class LangGraphService:
                 logger.info(f"Added dependency path to sys.path: {path_str}")
             elif not dep_path.exists():
                 logger.warning(f"Dependency path does not exist: {path_str}")
+
+        config_dir = self.config_path.parent
+        """Add dependency paths to sys.path for graph imports.
+
+        Supports paths from the 'dependencies' config key.
+        Paths are resolved relative to the config file location.
+        """
 
     async def _ensure_default_assistants(self) -> None:
         """Create a default assistant per graph with deterministic UUID.
