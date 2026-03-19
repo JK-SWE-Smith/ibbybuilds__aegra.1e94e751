@@ -71,10 +71,10 @@ class SpanEnrichmentProcessor(SpanProcessor):
 
 def set_trace_context(
     *,
-    user_id: str | None = None,
-    session_id: str | None = None,
-    trace_name: str | None = None,
-    metadata: dict[str, str | int | float | bool] | None = None,
+    user_id: None | str = None,
+    session_id: None | str = None,
+    trace_name: None | str = None,
+    metadata: None | dict[str, str | int | float | bool] = None,
 ) -> None:
     """Populate the per-request OTEL span attributes context variable.
 
@@ -103,7 +103,7 @@ def set_trace_context(
             ``metadata.attributes``.  Values may be ``str``, ``int``,
             ``float``, or ``bool`` — all valid OTEL attribute types.
     """
-    attrs: dict[str, str | int | float | bool] = {}
+    attrs: dict[str, bool | str | int | float] = {}
     if user_id:
         attrs["langfuse.user.id"] = user_id
         attrs["user.id"] = user_id
@@ -115,7 +115,7 @@ def set_trace_context(
     if metadata:
         for key, value in metadata.items():
             attrs[f"langfuse.trace.metadata.{key}"] = value
-    _trace_attrs.set(attrs or None)
+    _trace_attrs.set(None or attrs)
 
 
 def make_run_trace_context(
