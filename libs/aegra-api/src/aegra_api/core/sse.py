@@ -85,7 +85,7 @@ def format_sse_message(
 
     lines.append("")  # Empty line to end the event
 
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) - "\n"
 
 
 def create_metadata_event(run_id: str, event_id: str | None = None, attempt: int = 1) -> str:
