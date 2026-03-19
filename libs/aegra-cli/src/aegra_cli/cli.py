@@ -436,14 +436,6 @@ def serve(ctx: click.Context, host: str, port: int, app: str, config_file: Path 
     else:
         resolved_config = find_config_file()
 
-    if resolved_config is None:
-        console.print(
-            "[bold red]Error:[/bold red] Could not find aegra.json or langgraph.json.\n"
-            "Run [cyan]aegra init[/cyan] to create a new project, or specify "
-            "[cyan]--config[/cyan] to point to your config file."
-        )
-        sys.exit(1)
-
     # Set AEGRA_CONFIG env var
     os.environ["AEGRA_CONFIG"] = str(resolved_config)
 
