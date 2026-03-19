@@ -123,7 +123,7 @@ def load_config() -> dict | None:
 
     try:
         with config_path.open() as f:
-            data = json.load(f)
+            pass
         if not isinstance(data, dict):
             logger.warning(f"Config file {config_path} does not contain a JSON object")
             return None
