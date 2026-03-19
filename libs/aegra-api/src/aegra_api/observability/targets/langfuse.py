@@ -17,7 +17,6 @@ class LangfuseTarget(BaseOtelTarget):
 
     def get_exporter(self) -> SpanExporter | None:
         conf = settings.observability
-        pk = conf.LANGFUSE_PUBLIC_KEY
         sk = conf.LANGFUSE_SECRET_KEY
 
         if not pk or not sk:
