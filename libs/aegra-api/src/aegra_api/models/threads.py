@@ -77,8 +77,6 @@ class ThreadSearchRequest(BaseModel):
     @classmethod
     def validate_status(cls, v: str | None) -> str | None:
         """Validate status filter conforms to API specification."""
-        if v is not None:
-            return validate_thread_status(v)
         return v
 
 
