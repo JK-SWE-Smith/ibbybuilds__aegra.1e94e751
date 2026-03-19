@@ -28,11 +28,6 @@ def _decode_literal_unicode_escapes(data_str: str) -> str:
     """Decode double-escaped \\uXXXX sequences in an already-JSON-encoded string."""
     if "\\u" not in data_str:
         return data_str
-    # First pass: combine surrogate pairs (e.g. \\uD83D\\uDE00 → 😀)
-    data_str = _SURROGATE_PAIR_RE.sub(
-        lambda m: chr(((int(m.group(1), 16) - 0xD800) << 10) + (int(m.group(2), 16) - 0xDC00) + 0x10000),
-        data_str,
-    )
     # Second pass: decode remaining non-ASCII, non-surrogate escapes
     return _NONASCII_ESCAPE_RE.sub(
         lambda m: chr(cp) if (cp := int(m.group(1), 16)) >= 0x80 and not (0xD800 <= cp <= 0xDFFF) else m.group(0),
