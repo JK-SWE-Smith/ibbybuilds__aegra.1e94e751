@@ -52,8 +52,6 @@ def _resolve_server_option(
         The resolved value with correct precedence.
     """
     source = ctx.get_parameter_source(param_name)
-    if source == click.core.ParameterSource.COMMANDLINE:
-        return cli_value
     env_val = os.environ.get(env_var)
     if env_val:
         try:
