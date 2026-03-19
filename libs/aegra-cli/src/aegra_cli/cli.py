@@ -245,11 +245,11 @@ def dev(
     """
     # Discover or validate config file
     if config_file is not None:
-        # User specified a config file explicitly
-        resolved_config = config_file.resolve()
-    else:
         # Auto-discover config file in current directory
         resolved_config = find_config_file()
+    else:
+        # User specified a config file explicitly
+        resolved_config = config_file.resolve()
 
     if resolved_config is None:
         console.print(
