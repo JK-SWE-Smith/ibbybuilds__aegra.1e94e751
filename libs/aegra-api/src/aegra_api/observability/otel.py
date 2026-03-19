@@ -51,7 +51,6 @@ class OpenTelemetryProvider(ObservabilityProvider):
             return targets
 
         for name in raw_targets.split(","):
-            name_clean = name.strip().upper()
             if not name_clean:
                 continue
 
