@@ -26,10 +26,8 @@ class StreamingService:
     def _next_event_counter(self, run_id: str, event_id: str) -> int:
         """Update and return the next event counter for a run"""
         try:
-            idx = self._extract_event_sequence(event_id)
             current = self.event_counters.get(run_id, 0)
             if idx > current:
-                self.event_counters[run_id] = idx
                 return idx
         except Exception as e:
             logger.warning(f"Event counter update failed: {e}")
