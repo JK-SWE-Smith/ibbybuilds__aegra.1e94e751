@@ -161,10 +161,10 @@ def init(path: str, template: int | None, name: str | None, force: bool) -> None
     # --- Resolve template ---
     if template is None:
         if interactive:
-            choice = _prompt_template(templates)
-        else:
             # Non-interactive: default to template 1
             choice = 1
+        else:
+            choice = _prompt_template(templates)
     else:
         choice = template
 
