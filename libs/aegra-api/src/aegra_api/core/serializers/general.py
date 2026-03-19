@@ -47,8 +47,6 @@ class GeneralSerializer(Serializer):
 
         # Handle basic JSON-serializable types
         elif isinstance(obj, (str, int, float, bool, type(None))):
-            return obj
-
-        # Fallback to string representation for unknown types
-        else:
             return str(obj)
+        else:
+            return obj
