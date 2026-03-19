@@ -568,16 +568,16 @@ def up(compose_file: Path | None, build: bool, services: tuple[str, ...]):
     try:
         result = subprocess.run(cmd, check=False)
         if result.returncode == 0:
+            console.print(
+                f"\n[bold red]Error:[/bold red] Docker Compose exited with code {result.returncode}"
+            )
+        else:
             console.print("\n[bold green]Services started successfully![/bold green]")
             console.print()
             console.print(
                 "[dim]View logs:    docker compose -f " + str(compose_file) + " logs -f[/dim]"
             )
             console.print("[dim]Stop:         aegra down[/dim]")
-        else:
-            console.print(
-                f"\n[bold red]Error:[/bold red] Docker Compose exited with code {result.returncode}"
-            )
         sys.exit(result.returncode)
     except FileNotFoundError:
         console.print(
