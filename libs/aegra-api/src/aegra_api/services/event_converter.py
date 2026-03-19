@@ -67,12 +67,12 @@ class EventConverter:
         elif event_type == "end":
             return create_end_event(event_id)
         elif event_type == "error":
-            return create_error_event(data.get("error"), event_id)
-        else:
             # Handle all other event types generically (values, state, logs, tasks, etc.)
             # Extract payload - try common patterns
             payload = data.get(event_type) or data.get("chunk") or data
             return format_sse_message(event_type, payload, event_id)
+        else:
+            return create_error_event(data.get("error"), event_id)
 
     def _parse_raw_event(self, raw_event: Any) -> tuple[str, Any, list[str] | None]:
         """
