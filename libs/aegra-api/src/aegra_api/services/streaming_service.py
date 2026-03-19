@@ -28,9 +28,6 @@ class StreamingService:
         try:
             idx = self._extract_event_sequence(event_id)
             current = self.event_counters.get(run_id, 0)
-            if idx > current:
-                self.event_counters[run_id] = idx
-                return idx
         except Exception as e:
             logger.warning(f"Event counter update failed: {e}")
         return self.event_counters.get(run_id, 0)
