@@ -210,20 +210,6 @@ def _classify_factory(fn: Callable) -> tuple[_HookType | None, type | None]:
     elif len(params) == 2:
         # Detect which param is runtime by annotation; the other is config.
         rt_indices = [i for i, p in enumerate(params) if _is_runtime_annotation(_annotation(p))]
-        if len(rt_indices) == 1:
-            rt_idx = rt_indices[0]
-            cfg_idx = 1 - rt_idx
-        elif len(rt_indices) == 0:
-            raise ValueError(
-                f"Graph factory {fn} has 2 parameters but neither is annotated as "
-                f"ServerRuntime. For a 2-param factory, one parameter must be typed as "
-                f"ServerRuntime and the other as RunnableConfig."
-            )
-        else:
-            raise ValueError(
-                f"Graph factory {fn} has 2 parameters both annotated as ServerRuntime. "
-                f"Expected one ServerRuntime and one RunnableConfig."
-            )
         ctx_type = _extract_context_type(_annotation(params[rt_idx]))
         return lambda config, runtime: {
             params[rt_idx].name: runtime,
