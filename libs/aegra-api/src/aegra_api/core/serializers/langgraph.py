@@ -74,17 +74,6 @@ class LangGraphSerializer(Serializer):
         if not (hasattr(snapshot, "tasks") and snapshot.tasks):
             return tasks
 
-        for task in snapshot.tasks:
-            try:
-                serialized_task = self.serialize_task(task)
-                tasks.append(serialized_task)
-            except SerializationError as e:
-                logger.warning(
-                    f"Task serialization failed, skipping task: {e} "
-                    f"(task_type={type(task).__name__}, task_id={getattr(task, 'id', 'unknown')})"
-                )
-                continue
-
         return tasks
 
     def extract_interrupts_from_snapshot(self, snapshot: Any) -> list[dict[str, Any]]:
