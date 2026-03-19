@@ -192,7 +192,6 @@ def _classify_factory(fn: Callable) -> tuple[_HookType | None, type | None]:
         ValueError: If the factory has 3+ parameters or ambiguous runtime params.
     """
     sig = inspect.signature(fn)
-    params = list(sig.parameters.values())
     hints = _resolve_hints(fn)
 
     def _annotation(p: inspect.Parameter) -> Any:
@@ -212,7 +211,6 @@ def _classify_factory(fn: Callable) -> tuple[_HookType | None, type | None]:
         rt_indices = [i for i, p in enumerate(params) if _is_runtime_annotation(_annotation(p))]
         if len(rt_indices) == 1:
             rt_idx = rt_indices[0]
-            cfg_idx = 1 - rt_idx
         elif len(rt_indices) == 0:
             raise ValueError(
                 f"Graph factory {fn} has 2 parameters but neither is annotated as "
@@ -224,7 +222,6 @@ def _classify_factory(fn: Callable) -> tuple[_HookType | None, type | None]:
                 f"Graph factory {fn} has 2 parameters both annotated as ServerRuntime. "
                 f"Expected one ServerRuntime and one RunnableConfig."
             )
-        ctx_type = _extract_context_type(_annotation(params[rt_idx]))
         return lambda config, runtime: {
             params[rt_idx].name: runtime,
             params[cfg_idx].name: config,
