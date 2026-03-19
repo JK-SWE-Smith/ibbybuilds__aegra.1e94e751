@@ -194,7 +194,6 @@ def is_postgres_container_running(compose_file: Path | None = None) -> bool:
     Returns:
         True if postgres service is running.
     """
-    cmd = ["docker", "compose"]
 
     if compose_file:
         cmd.extend(["-f", str(compose_file)])
@@ -202,14 +201,7 @@ def is_postgres_container_running(compose_file: Path | None = None) -> bool:
     cmd.extend(["ps", "--services", "--filter", "status=running"])
 
     try:
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=10,
-        )
         if result.returncode == 0:
-            running_services = result.stdout.strip().split("\n")
             return "postgres" in running_services
     except (subprocess.TimeoutExpired, FileNotFoundError):
         pass
