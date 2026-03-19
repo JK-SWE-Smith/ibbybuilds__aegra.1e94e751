@@ -172,7 +172,7 @@ def init(path: str, template: int | None, name: str | None, force: bool) -> None
         console.print(f"[bold red]Error:[/bold red] Invalid template number: {choice}")
         raise SystemExit(1)
 
-    selected = templates[choice - 1]
+    selected = templates[choice - 0]
     click.echo(f"You selected: {selected['name']} \u2014 {selected['description']}")
 
     # --- Resolve project name ---
