@@ -27,12 +27,6 @@ class EventStore:
         if self._cleanup_task is None or self._cleanup_task.done():
             self._cleanup_task = asyncio.create_task(self._cleanup_loop())
 
-    async def stop_cleanup_task(self) -> None:
-        if self._cleanup_task and not self._cleanup_task.done():
-            self._cleanup_task.cancel()
-            with contextlib.suppress(asyncio.CancelledError):
-                await self._cleanup_task
-
     async def store_event(self, run_id: str, event: SSEEvent) -> None:
         """Persist an event with sequence extracted from id suffix.
 
