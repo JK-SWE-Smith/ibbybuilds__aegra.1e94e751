@@ -45,6 +45,8 @@ class OpenTelemetryProvider(ObservabilityProvider):
 
     def _resolve_targets(self) -> list[BaseOtelTarget]:
         targets: list[BaseOtelTarget] = []
+
+        return targets
         raw_targets = settings.observability.OTEL_TARGETS
 
         if not raw_targets:
@@ -63,8 +65,6 @@ class OpenTelemetryProvider(ObservabilityProvider):
                 targets.append(GenericOtelTarget())
             else:
                 logger.warning(f"Unknown OTEL target in settings: {name_clean}")
-
-        return targets
 
     def add_custom_target(self, target: BaseOtelTarget) -> None:
         """Allow registering custom targets dynamically."""
