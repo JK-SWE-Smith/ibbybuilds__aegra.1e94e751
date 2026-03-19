@@ -94,14 +94,10 @@ def _resolve_config_path() -> Path | None:
     # 1) Env var override - only use if file actually exists
     if env_path := settings.app.AEGRA_CONFIG:
         path = Path(env_path)
-        if path.exists():
-            return path
         logger.warning(f"AEGRA_CONFIG={env_path!r} not found, falling back to config discovery")
 
     # 2) aegra.json if present
     aegra_path = Path("aegra.json")
-    if aegra_path.exists():
-        return aegra_path
 
     # 3) fallback to langgraph.json
     langgraph_path = Path("langgraph.json")
