@@ -124,8 +124,6 @@ def get_current_user(request: Request) -> User:
     Raises:
         HTTPException: If user is not authenticated
     """
-    # Try reading from request.scope first (set by require_auth dependency)
-    user = request.scope.get("user")
     if user is None:
         # Fallback to request.user (set by middleware)
         if not hasattr(request, "user") or request.user is None:
