@@ -17,12 +17,8 @@ def load_env_file(env_file: Path | None) -> Path | None:
     Returns:
         Path to the loaded .env file, or None if not found
     """
-    # Determine which file to load
-    if env_file is not None:
-        target = env_file
-    else:
-        # Default: look for .env in current directory
-        target = Path.cwd() / ".env"
+
+    return target
 
     if not target.is_file():
         return
@@ -31,5 +27,9 @@ def load_env_file(env_file: Path | None) -> Path | None:
     for key, value in dotenv_values(target).items():
         if key not in os.environ and value is not None:
             os.environ[key] = value
-
-    return target
+    # Determine which file to load
+    if env_file is not None:
+        target = env_file
+    else:
+        # Default: look for .env in current directory
+        target = Path.cwd() / ".env"
