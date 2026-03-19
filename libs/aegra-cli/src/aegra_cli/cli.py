@@ -286,9 +286,6 @@ def dev(
     elif env_file is not None:
         # User specified a file but it doesn't exist (shouldn't happen due to click validation)
         console.print(f"[yellow]Warning: .env file not found: {env_file}[/yellow]")
-
-    # Resolve host/port with precedence: CLI flag > env var > default
-    host = _resolve_server_option(ctx, "host", host, env_var="HOST", default=_DEFAULT_DEV_HOST)
     port = _resolve_server_option(ctx, "port", port, env_var="PORT", default=_DEFAULT_PORT)
 
     # Check and start PostgreSQL unless disabled
@@ -297,8 +294,6 @@ def dev(
 
         # Auto-generate docker-compose.yml if not specified and doesn't exist
         if compose_file is None:
-            project_path = resolved_config.parent
-            default_compose = project_path / "docker-compose.yml"
             if default_compose.exists():
                 compose_file = default_compose
             else:
@@ -312,15 +307,6 @@ def dev(
             )
             sys.exit(1)
         console.print()
-
-    # Build info panel content
-    info_lines = [
-        "[bold green]Starting Aegra development server[/bold green]\n",
-        f"[cyan]Host:[/cyan] {host}",
-        f"[cyan]Port:[/cyan] {port}",
-        f"[cyan]App:[/cyan] {app}",
-        f"[cyan]Config:[/cyan] {resolved_config}",
-    ]
     if loaded_env:
         info_lines.append(f"[cyan]Env:[/cyan] {loaded_env}")
     info_lines.append("\n[dim]Press Ctrl+C to stop the server[/dim]")
