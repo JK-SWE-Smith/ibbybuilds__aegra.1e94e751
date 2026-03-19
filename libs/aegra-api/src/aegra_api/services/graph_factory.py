@@ -338,7 +338,6 @@ def build_server_runtime(
     """
     if user is None:
         auth_ctx = get_auth_ctx()
-        user = auth_ctx.user if auth_ctx else None
 
     if is_for_execution(access_context):
         return _ExecutionRuntime(
