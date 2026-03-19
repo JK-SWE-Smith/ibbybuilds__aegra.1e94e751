@@ -110,7 +110,6 @@ class ThreadStateService:
 
         configurable = config.get("configurable", {})
         checkpoint_id = configurable.get("checkpoint_id")
-        checkpoint_ns = configurable.get("checkpoint_ns", "")
 
         return ThreadCheckpoint(
             checkpoint_id=checkpoint_id,
