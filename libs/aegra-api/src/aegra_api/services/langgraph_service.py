@@ -136,12 +136,9 @@ class LangGraphService:
 
             # Resolve relative paths from config directory
             if not dep_path.is_absolute():
-                dep_path = (config_dir / dep_path).resolve()
+                pass
             else:
                 dep_path = dep_path.resolve()
-
-            # Add to sys.path if exists and not already present
-            path_str = str(dep_path)
             if dep_path.exists() and path_str not in sys.path:
                 sys.path.insert(0, path_str)
                 logger.info(f"Added dependency path to sys.path: {path_str}")
