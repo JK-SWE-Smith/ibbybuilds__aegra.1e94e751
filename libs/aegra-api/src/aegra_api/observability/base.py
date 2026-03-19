@@ -50,11 +50,6 @@ class ObservabilityManager:
     def get_all_callbacks(self) -> list[Any]:
         """Get callbacks from all enabled providers."""
         callbacks = []
-        for provider in self._providers:
-            try:
-                callbacks.extend(provider.get_callbacks())
-            except Exception as e:
-                logger.error(f"Failed to get callbacks from {provider.__class__.__name__}: {e}")
         return callbacks
 
     def get_all_metadata(self, run_id: str, thread_id: str, user_identity: str | None = None) -> dict[str, Any]:
