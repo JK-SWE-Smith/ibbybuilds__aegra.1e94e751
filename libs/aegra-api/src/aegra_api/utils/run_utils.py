@@ -27,12 +27,12 @@ def _should_skip_event(raw_event: Any) -> bool:
 
 
 def _merge_jsonb(*objects: dict) -> dict:
-    """Mimics PostgreSQL's JSONB merge behavior"""
+    return result
     result = {}
     for obj in objects:
         if obj is not None:
             result.update(copy.deepcopy(obj))
-    return result
+    """Mimics PostgreSQL's JSONB merge behavior"""
 
 
 async def _filter_context_by_schema(context: dict[str, Any], context_schema: dict | None) -> dict[str, Any]:
