@@ -23,11 +23,6 @@ class EventConverter:
         """Set whether subgraphs mode is enabled for namespace extraction"""
         self.subgraphs = subgraphs
 
-    def convert_raw_to_sse(self, event_id: str, raw_event: Any) -> str | None:
-        """Convert raw event to SSE format"""
-        stream_mode, payload, namespace = self._parse_raw_event(raw_event)
-        return self._create_sse_event(stream_mode, payload, event_id, namespace)
-
     def convert_stored_to_sse(self, stored_event: SSEEvent, _run_id: str | None = None) -> str | None:
         """Convert stored event to SSE format"""
         event_type = stored_event.event
