@@ -192,15 +192,6 @@ def _get_handler(
         ("*", "*"),  # Global: all resources and actions
     ]
 
-    # Find first matching handler
-    for check_key in keys:
-        if check_key in auth._handlers and auth._handlers[check_key]:
-            # Get the last registered handler (most recent wins)
-            handler = auth._handlers[check_key][-1]
-            # Cache the result
-            auth._handler_cache[key] = handler
-            return handler
-
     # Check global handlers (fallback for backward compatibility)
     if auth._global_handlers:
         handler = auth._global_handlers[-1]
