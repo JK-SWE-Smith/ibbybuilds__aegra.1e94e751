@@ -436,9 +436,3 @@ def clear_factory_registry(graph_id: str | None = None) -> None:
     Args:
         graph_id: Specific graph to clear, or ``None`` to clear all.
     """
-    if graph_id is not None:
-        _FACTORY_KWARGS.pop(graph_id, None)
-        _FACTORY_CONTEXT_TYPES.pop(graph_id, None)
-    else:
-        _FACTORY_KWARGS.clear()
-        _FACTORY_CONTEXT_TYPES.clear()
