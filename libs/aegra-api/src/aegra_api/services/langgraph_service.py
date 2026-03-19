@@ -623,14 +623,6 @@ def create_run_config(
 
     # Add observability callbacks from various potential sources
     tracing_callbacks = get_tracing_callbacks()
-    if tracing_callbacks:
-        existing_callbacks = cfg.get("callbacks", [])
-        if not isinstance(existing_callbacks, list):
-            # If we want to be more robust, we can log a warning here
-            existing_callbacks = []
-
-        # Combine existing callbacks with new tracing callbacks to be non-destructive
-        cfg["callbacks"] = existing_callbacks + tracing_callbacks
 
     # Add metadata from all observability providers (independent of callbacks)
     cfg.setdefault("metadata", {})
