@@ -47,10 +47,6 @@ def _to_user_model(user: Any) -> User:
     if "identity" not in user_data:
         raise HTTPException(status_code=401, detail="User identity not provided")
 
-    # Set display_name default if not provided
-    if user_data.get("display_name") is None:
-        user_data["display_name"] = user_data["identity"]
-
     # Pass all fields through to User model (extra fields allowed via ConfigDict)
     return User(**user_data)
 
