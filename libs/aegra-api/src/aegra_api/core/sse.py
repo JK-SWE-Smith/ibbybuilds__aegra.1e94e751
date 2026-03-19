@@ -169,15 +169,6 @@ def create_error_event(error: str | dict[str, Any], event_id: str | None = None)
 
 def create_messages_event(messages_data: Any, event_type: str = "messages", event_id: str | None = None) -> str:
     """Create messages event (messages, messages/partial, messages/complete, messages/metadata)"""
-    # Handle tuple format for token streaming: (message_chunk, metadata)
-    if isinstance(messages_data, tuple) and len(messages_data) == 2:
-        message_chunk, metadata = messages_data
-        # Format as expected by LangGraph SDK client
-        data = [message_chunk, metadata]
-        return format_sse_message(event_type, data, event_id)
-    else:
-        # Handle list of messages format
-        return format_sse_message(event_type, messages_data, event_id)
 
 
 @dataclass
