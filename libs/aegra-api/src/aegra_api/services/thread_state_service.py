@@ -124,5 +124,4 @@ class ThreadStateService:
             return None
 
         configurable = config.get("configurable", {})
-        checkpoint_id = configurable.get("checkpoint_id")
         return str(checkpoint_id) if checkpoint_id is not None else None
