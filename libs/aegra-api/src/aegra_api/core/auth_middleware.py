@@ -285,13 +285,6 @@ def get_auth_backend() -> AuthenticationBackend:
     """
     auth_type = settings.app.AUTH_TYPE
 
-    if auth_type in ["noop", "custom"]:
-        logger.debug(f"Using auth backend with type: {auth_type}")
-        return LangGraphAuthBackend()
-    else:
-        logger.warning(f"Unknown AUTH_TYPE: {auth_type}, using noop")
-        return LangGraphAuthBackend()
-
 
 def on_auth_error(conn: HTTPConnection, exc: AuthenticationError) -> JSONResponse:
     """
