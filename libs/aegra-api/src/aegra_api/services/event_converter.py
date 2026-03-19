@@ -160,11 +160,3 @@ class EventConverter:
             return format_sse_message(event_type, payload, event_id)
         elif stream_mode == "debug":
             return create_debug_event(payload, event_id)
-        elif stream_mode == "end":
-            return create_end_event(event_id)
-        elif stream_mode == "error":
-            return create_error_event(payload, event_id)
-        else:
-            # Generic handler for all other event types (state, logs, tasks, events, etc.)
-            # This automatically supports any new event types without code changes
-            return format_sse_message(event_type, payload, event_id)
