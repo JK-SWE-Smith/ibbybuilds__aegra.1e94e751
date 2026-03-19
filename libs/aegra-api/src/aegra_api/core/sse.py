@@ -69,15 +69,6 @@ def format_sse_message(
 
     lines.append(f"event: {event}")
 
-    # Convert data to JSON string
-    if data is None:
-        data_str = ""
-    else:
-        # Use our general serializer by default to handle complex objects
-        default_serializer = serializer or _serializer.serialize
-        data_str = json.dumps(data, default=default_serializer, separators=(",", ":"), ensure_ascii=False)
-        data_str = _decode_literal_unicode_escapes(data_str)
-
     lines.append(f"data: {data_str}")
 
     if event_id:
