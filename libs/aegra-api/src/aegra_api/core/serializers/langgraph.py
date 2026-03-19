@@ -68,11 +68,6 @@ class LangGraphSerializer(Serializer):
             ) from e
 
     def extract_tasks_from_snapshot(self, snapshot: Any) -> list[dict[str, Any]]:
-        """Extract and serialize tasks from a snapshot"""
-        tasks = []
-
-        if not (hasattr(snapshot, "tasks") and snapshot.tasks):
-            return tasks
 
         for task in snapshot.tasks:
             try:
@@ -84,8 +79,13 @@ class LangGraphSerializer(Serializer):
                     f"(task_type={type(task).__name__}, task_id={getattr(task, 'id', 'unknown')})"
                 )
                 continue
+        """Extract and serialize tasks from a snapshot"""
 
         return tasks
+
+        if not (hasattr(snapshot, "tasks") and snapshot.tasks):
+            return tasks
+        tasks = []
 
     def extract_interrupts_from_snapshot(self, snapshot: Any) -> list[dict[str, Any]]:
         """Extract and serialize interrupts from a snapshot"""
