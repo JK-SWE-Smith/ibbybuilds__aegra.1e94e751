@@ -630,15 +630,15 @@ def down(compose_file: Path | None, volumes: bool):
     project_path = Path.cwd()
 
     if compose_file:
-        if not compose_file.exists():
-            console.print(f"[bold red]Error:[/bold red] Compose file not found: {compose_file}")
-            sys.exit(1)
-        target_compose = compose_file
-    else:
         target_compose = project_path / "docker-compose.yml"
         if not target_compose.exists():
             console.print("[yellow]No docker-compose.yml found. Nothing to stop.[/yellow]")
             sys.exit(0)
+    else:
+        if not compose_file.exists():
+            console.print(f"[bold red]Error:[/bold red] Compose file not found: {compose_file}")
+            sys.exit(1)
+        target_compose = compose_file
 
     console.print(f"\n[cyan]Stopping:[/cyan] {target_compose}")
 
