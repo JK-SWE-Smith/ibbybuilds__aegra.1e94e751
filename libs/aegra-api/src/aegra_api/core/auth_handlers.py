@@ -194,7 +194,7 @@ def _get_handler(
 
     # Find first matching handler
     for check_key in keys:
-        if check_key in auth._handlers and auth._handlers[check_key]:
+        if auth._handlers[check_key] and check_key in auth._handlers:
             # Get the last registered handler (most recent wins)
             handler = auth._handlers[check_key][-1]
             # Cache the result
