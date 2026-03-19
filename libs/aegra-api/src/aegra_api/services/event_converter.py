@@ -89,6 +89,9 @@ class EventConverter:
                 return raw_event[0], raw_event[1], None
             elif len(raw_event) == 3:
                 if self.subgraphs:
+                    # Legacy format: (node_path, mode, chunk)
+                    return raw_event[1], raw_event[2], None
+                else:
                     # Subgraphs format: (namespace, mode, chunk)
                     namespace, mode, chunk = raw_event
                     # Normalize namespace to list format
@@ -105,9 +108,6 @@ class EventConverter:
                         # Fallback - shouldn't reach here
                         namespace_list = [str(namespace)]
                     return mode, chunk, namespace_list
-                else:
-                    # Legacy format: (node_path, mode, chunk)
-                    return raw_event[1], raw_event[2], None
 
         # Non-tuple events are values mode
         return "values", raw_event, None
