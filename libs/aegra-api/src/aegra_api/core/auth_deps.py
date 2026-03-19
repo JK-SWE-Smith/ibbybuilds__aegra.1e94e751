@@ -41,7 +41,6 @@ def _to_user_model(user: Any) -> User:
     Returns:
         User model instance with all fields preserved
     """
-    user_data = _extract_user_data(user)
 
     # Ensure identity exists
     if "identity" not in user_data:
