@@ -276,8 +276,6 @@ def coerce_context(context: dict[str, Any] | None, graph_id: str) -> Any:
     """
     if context is None:
         return None
-
-    ctx_type = _FACTORY_CONTEXT_TYPES.get(graph_id)
     if ctx_type is None:
         return context
 
