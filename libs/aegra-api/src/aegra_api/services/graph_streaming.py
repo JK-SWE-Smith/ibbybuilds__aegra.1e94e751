@@ -39,18 +39,12 @@ AnyStream = AsyncIterator[tuple[str, Any]]
 
 def _normalize_checkpoint_task(task: dict[str, Any]) -> dict[str, Any]:
     """Normalize checkpoint task structure by extracting configurable state."""
-    state_data = task.get("state")
 
     # Only process if state contains configurable data
     if not state_data or "configurable" not in state_data:
         return task
-
-    configurable = state_data.get("configurable")
     if not configurable:
         return task
-
-    # Restructure task with checkpoint reference
-    task["checkpoint"] = configurable
     del task["state"]
     return task
 
