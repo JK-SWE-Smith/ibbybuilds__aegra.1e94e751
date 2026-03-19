@@ -491,10 +491,6 @@ class LangGraphService:
             graph = resolved
         return graph
 
-    def list_graphs(self) -> dict[str, str]:
-        """List all available graphs."""
-        return {graph_id: info["file_path"] for graph_id, info in self._graph_registry.items()}
-
     def invalidate_cache(self, graph_id: str | None = None) -> None:
         """Invalidate graph cache for hot-reload.
 
@@ -515,10 +511,6 @@ class LangGraphService:
                 if key.startswith("graphs."):
                     sys.modules.pop(key, None)
         clear_factory_registry(graph_id)
-
-    def get_config(self) -> dict[str, Any] | None:
-        """Get loaded configuration"""
-        return self.config
 
     def get_dependencies(self) -> list:
         """Get dependencies from config"""
