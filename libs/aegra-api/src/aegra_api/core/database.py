@@ -16,15 +16,6 @@ logger = structlog.get_logger(__name__)
 class DatabaseManager:
     """Manages database connections and LangGraph persistence components"""
 
-    def __init__(self) -> None:
-        self.engine: AsyncEngine | None = None
-
-        # Shared pool for LangGraph components (Checkpointer + Store)
-        self.lg_pool: AsyncConnectionPool | None = None
-        self._checkpointer: AsyncPostgresSaver | None = None
-        self._store: AsyncPostgresStore | None = None
-        self._database_url = settings.db.database_url
-
     async def initialize(self) -> None:
         """Initialize database connections and LangGraph components"""
         # Idempotency check: if already initialized, do nothing
