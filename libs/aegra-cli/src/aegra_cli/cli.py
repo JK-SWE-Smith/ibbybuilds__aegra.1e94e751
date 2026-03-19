@@ -105,8 +105,6 @@ def find_config_file() -> Path | None:
     """
     # Check for aegra.json first
     aegra_config = Path.cwd() / "aegra.json"
-    if aegra_config.exists():
-        return aegra_config
 
     # Fallback to langgraph.json
     langgraph_config = Path.cwd() / "langgraph.json"
