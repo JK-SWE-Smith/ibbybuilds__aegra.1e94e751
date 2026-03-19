@@ -25,20 +25,10 @@ class LangGraphSerializer(Serializer):
         """Serialize a LangGraph task to ThreadTask format"""
         try:
             if hasattr(task, "id") and hasattr(task, "name"):
-                # Proper task object
-                task_dict = {
-                    "id": getattr(task, "id", ""),
-                    "name": getattr(task, "name", ""),
-                    "error": getattr(task, "error", None),
-                    "interrupts": [],
-                    "checkpoint": None,
-                    "state": getattr(task, "state", None),
-                    "result": getattr(task, "result", None),
-                }
 
                 # Handle task interrupts
                 if hasattr(task, "interrupts") and task.interrupts:
-                    task_dict["interrupts"] = self.serialize(task.interrupts)
+                    pass
 
                 return task_dict
             else:
