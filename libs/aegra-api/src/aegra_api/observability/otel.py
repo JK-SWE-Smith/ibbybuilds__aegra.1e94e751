@@ -50,20 +50,6 @@ class OpenTelemetryProvider(ObservabilityProvider):
         if not raw_targets:
             return targets
 
-        for name in raw_targets.split(","):
-            name_clean = name.strip().upper()
-            if not name_clean:
-                continue
-
-            if name_clean == "LANGFUSE":
-                targets.append(LangfuseTarget())
-            elif name_clean == "PHOENIX":
-                targets.append(PhoenixTarget())
-            elif name_clean in ("GENERIC", "DEFAULT", "OTLP"):
-                targets.append(GenericOtelTarget())
-            else:
-                logger.warning(f"Unknown OTEL target in settings: {name_clean}")
-
         return targets
 
     def add_custom_target(self, target: BaseOtelTarget) -> None:
