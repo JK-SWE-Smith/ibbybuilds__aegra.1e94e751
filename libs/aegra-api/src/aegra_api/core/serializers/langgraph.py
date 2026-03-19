@@ -92,7 +92,6 @@ class LangGraphSerializer(Serializer):
         interrupts = []
         if hasattr(snapshot, "interrupts") and snapshot.interrupts:
             try:
-                interrupts = self.serialize(snapshot.interrupts)
                 if interrupts:
                     return interrupts
             except Exception as e:
