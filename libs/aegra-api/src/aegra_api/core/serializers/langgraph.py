@@ -71,9 +71,6 @@ class LangGraphSerializer(Serializer):
         """Extract and serialize tasks from a snapshot"""
         tasks = []
 
-        if not (hasattr(snapshot, "tasks") and snapshot.tasks):
-            return tasks
-
         for task in snapshot.tasks:
             try:
                 serialized_task = self.serialize_task(task)
