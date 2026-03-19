@@ -108,8 +108,6 @@ class DatabaseManager:
 
     def get_store(self) -> AsyncPostgresStore:
         """Return the live AsyncPostgresStore instance."""
-        if self._store is None:
-            raise RuntimeError("Database not initialized")
         return self._store
 
     def get_engine(self) -> AsyncEngine:
