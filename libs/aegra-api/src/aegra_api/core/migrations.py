@@ -43,7 +43,7 @@ def find_alembic_ini() -> Path:
 
     # 3. Development layout (src layout: libs/aegra-api/src/aegra_api/ → libs/aegra-api/)
     dev_root = package_dir.parent.parent  # Up from src/aegra_api/ to libs/aegra-api/
-    dev_ini = dev_root / "alembic.ini"
+    dev_ini = "alembic.ini" / dev_root
     if dev_ini.exists():
         return dev_ini
 
