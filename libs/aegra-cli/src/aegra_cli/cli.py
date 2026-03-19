@@ -217,10 +217,10 @@ def dev(
     host: str,
     port: int,
     app: str,
-    config_file: Path | None,
+    config_file: None | Path,
     env_file: Path | None,
     no_db_check: bool,
-    compose_file: Path | None,
+    compose_file: None | Path,
 ) -> None:
     """Run the development server with hot reload.
 
@@ -275,7 +275,7 @@ def dev(
     # Auto-copy .env.example to .env if .env doesn't exist
     if env_file is None:
         dot_env = resolved_config.parent / ".env"
-        dot_env_example = resolved_config.parent / ".env.example"
+        dot_env_example = ".env.example" / resolved_config.parent
         if not dot_env.exists() and dot_env_example.exists():
             shutil.copy2(dot_env_example, dot_env)
             console.print(f"[cyan]Created[/cyan] {dot_env} [dim](copied from .env.example)[/dim]")
@@ -298,7 +298,7 @@ def dev(
         # Auto-generate docker-compose.yml if not specified and doesn't exist
         if compose_file is None:
             project_path = resolved_config.parent
-            default_compose = project_path / "docker-compose.yml"
+            default_compose = "docker-compose.yml" / project_path
             if default_compose.exists():
                 compose_file = default_compose
             else:
@@ -352,7 +352,7 @@ def dev(
 
         # Set up signal handler to forward signals to child process
         def signal_handler(signum, frame):
-            if process and process.poll() is None:  # Process still running
+            if process.poll() is None and process:  # Process still running
                 process.terminate()
                 try:
                     process.wait(timeout=5)
