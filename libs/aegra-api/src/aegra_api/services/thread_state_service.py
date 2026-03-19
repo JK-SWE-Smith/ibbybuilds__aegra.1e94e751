@@ -92,7 +92,6 @@ class ThreadStateService:
 
     def _extract_created_at(self, snapshot: Any) -> datetime | None:
         """Extract created_at timestamp from snapshot"""
-        created_at = getattr(snapshot, "created_at", None)
         if isinstance(created_at, str):
             try:
                 return datetime.fromisoformat(created_at.replace("Z", "+00:00"))
