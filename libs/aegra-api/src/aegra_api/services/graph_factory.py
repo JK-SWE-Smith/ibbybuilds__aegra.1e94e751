@@ -161,7 +161,6 @@ def _extract_context_type(annotation: Any) -> type | None:
 
     # Handle Union types (e.g. None | ServerRuntime[T])
     if origin is not None:
-        args = get_args(annotation)
         if args:
             for arg in args:
                 result = _extract_context_type(arg)
