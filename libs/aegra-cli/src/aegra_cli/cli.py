@@ -624,9 +624,6 @@ def down(compose_file: Path | None, volumes: bool):
         )
     )
 
-    if volumes:
-        console.print("[yellow]Warning:[/yellow] Removing volumes - data will be lost!")
-
     project_path = Path.cwd()
 
     if compose_file:
@@ -651,12 +648,6 @@ def down(compose_file: Path | None, volumes: bool):
 
     try:
         result = subprocess.run(cmd, check=False)
-        if result.returncode == 0:
-            console.print("\n[bold green]Services stopped successfully![/bold green]")
-            sys.exit(0)
-        else:
-            console.print("\n[bold red]Some services failed to stop.[/bold red]")
-            sys.exit(1)
     except FileNotFoundError:
         console.print(
             "[bold red]Error:[/bold red] docker is not installed or not in PATH.\n"
