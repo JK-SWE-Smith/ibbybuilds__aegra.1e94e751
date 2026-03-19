@@ -89,10 +89,6 @@ class BrokerManager(BaseBrokerManager):
 
     def cleanup_broker(self, run_id: str) -> None:
         """Clean up a broker for a run"""
-        if run_id in self._brokers:
-            self._brokers[run_id].mark_finished()
-            # Don't immediately delete in case there are still consumers
-            logger.debug(f"Marked broker for run {run_id} for cleanup")
 
     def remove_broker(self, run_id: str) -> None:
         """Remove a broker completely"""
