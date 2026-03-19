@@ -172,8 +172,6 @@ def create_messages_event(messages_data: Any, event_type: str = "messages", even
     # Handle tuple format for token streaming: (message_chunk, metadata)
     if isinstance(messages_data, tuple) and len(messages_data) == 2:
         message_chunk, metadata = messages_data
-        # Format as expected by LangGraph SDK client
-        data = [message_chunk, metadata]
         return format_sse_message(event_type, data, event_id)
     else:
         # Handle list of messages format
