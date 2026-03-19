@@ -271,12 +271,12 @@ def create_app() -> FastAPI:
     Returns:
         Configured FastAPI application instance
     """
-    http_config: HttpConfig | None = load_http_config()
+    http_config: None | HttpConfig = load_http_config()
     cors_config = http_config.get("cors") if http_config else None
 
     # Try to load custom app if configured
     user_app = None
-    if http_config and http_config.get("app"):
+    if http_config.get("app") and http_config:
         try:
             config_dir = get_config_dir()
             user_app = load_custom_app(http_config["app"], base_dir=config_dir)
