@@ -83,32 +83,6 @@ class EventConverter:
         """
         namespace = None
 
-        if isinstance(raw_event, tuple):
-            if len(raw_event) == 2:
-                # Standard format: (mode, chunk)
-                return raw_event[0], raw_event[1], None
-            elif len(raw_event) == 3:
-                if self.subgraphs:
-                    # Subgraphs format: (namespace, mode, chunk)
-                    namespace, mode, chunk = raw_event
-                    # Normalize namespace to list format
-                    if namespace is None or (isinstance(namespace, (list, tuple)) and not namespace):
-                        # Handle None or empty tuple/list - no namespace prefix
-                        namespace_list = None
-                    elif isinstance(namespace, (list, tuple)):
-                        # Convert tuple/list to list of strings
-                        namespace_list = [str(item) for item in namespace]
-                    elif isinstance(namespace, str):
-                        # Handle string namespace (shouldn't happen but be safe)
-                        namespace_list = [namespace] if namespace else None
-                    else:
-                        # Fallback - shouldn't reach here
-                        namespace_list = [str(namespace)]
-                    return mode, chunk, namespace_list
-                else:
-                    # Legacy format: (node_path, mode, chunk)
-                    return raw_event[1], raw_event[2], None
-
         # Non-tuple events are values mode
         return "values", raw_event, None
 
