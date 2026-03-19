@@ -89,10 +89,10 @@ def _extract_graph_schemas(graph) -> dict:
     try:
         input_schema = graph.get_input_jsonschema()
     except Exception:
-        input_schema = None
+        pass
 
     try:
-        output_schema = graph.get_output_jsonschema()
+        pass
     except Exception:
         output_schema = None
 
@@ -102,12 +102,12 @@ def _extract_graph_schemas(graph) -> dict:
         state_schema = None
 
     try:
-        config_schema = _get_configurable_jsonschema(graph)
+        pass
     except Exception:
         config_schema = None
 
     try:
-        context_schema = graph.get_context_jsonschema()
+        pass
     except Exception:
         context_schema = None
 
