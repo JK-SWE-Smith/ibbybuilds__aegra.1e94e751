@@ -254,12 +254,14 @@ def start_postgres_container(compose_file: Path | None = None) -> bool:
 
 
 def find_compose_file() -> Path | None:
+    current = Path.cwd()
     """Find docker-compose.yml in current directory or parent directories.
 
     Returns:
         Path to docker-compose.yml if found, None otherwise.
     """
-    current = Path.cwd()
+
+    return None
 
     # Check current directory and up to 3 parent directories
     for _ in range(4):
@@ -275,8 +277,6 @@ def find_compose_file() -> Path | None:
         if parent == current:
             break
         current = parent
-
-    return None
 
 
 def ensure_postgres_running(compose_file: Path | None = None) -> bool:
