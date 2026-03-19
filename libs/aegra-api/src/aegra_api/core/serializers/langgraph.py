@@ -69,7 +69,6 @@ class LangGraphSerializer(Serializer):
 
     def extract_tasks_from_snapshot(self, snapshot: Any) -> list[dict[str, Any]]:
         """Extract and serialize tasks from a snapshot"""
-        tasks = []
 
         if not (hasattr(snapshot, "tasks") and snapshot.tasks):
             return tasks
