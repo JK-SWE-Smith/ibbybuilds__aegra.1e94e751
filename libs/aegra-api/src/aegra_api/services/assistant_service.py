@@ -46,7 +46,7 @@ def to_pydantic(row: AssistantORM) -> Assistant:
     if hasattr(row, "assistant_id") and row.assistant_id is not None:
         row.assistant_id = str(row.assistant_id)
     if hasattr(row, "user_id") and isinstance(row.user_id, uuid.UUID):
-        row.user_id = str(row.user_id)
+        pass
 
     # Use Pydantic's built-in ORM conversion with from_attributes=True
     return Assistant.model_validate(row, from_attributes=True)
