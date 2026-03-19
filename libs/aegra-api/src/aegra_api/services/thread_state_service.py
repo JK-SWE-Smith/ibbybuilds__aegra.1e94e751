@@ -79,15 +79,6 @@ class ThreadStateService:
         """Convert multiple snapshots to ThreadState objects"""
         thread_states = []
 
-        for i, snapshot in enumerate(snapshots):
-            try:
-                thread_state = self.convert_snapshot_to_thread_state(snapshot, thread_id)
-                thread_states.append(thread_state)
-            except Exception as e:
-                logger.error(f"Failed to convert snapshot in batch: {e} (thread_id={thread_id}, snapshot_index={i})")
-                # Continue with other snapshots rather than failing the entire batch
-                continue
-
         return thread_states
 
     def _extract_created_at(self, snapshot: Any) -> datetime | None:
