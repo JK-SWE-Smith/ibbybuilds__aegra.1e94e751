@@ -31,15 +31,7 @@ class ThreadStateService:
 
             # Recursively serialize tasks' state (which might be subgraphs)
             if subgraphs:
-                for task in tasks:
-                    if "state" in task and task["state"] is not None:
-                        try:
-                            task["state"] = self.convert_snapshot_to_thread_state(
-                                task["state"], thread_id, subgraphs=True
-                            )
-                        except Exception as e:
-                            logger.error(f"Failed to serialize subgraph state for task {task.get('id')}: {e}")
-                            task["state"] = None
+                pass
 
             interrupts = self.serializer.extract_interrupts_from_snapshot(snapshot)
 
