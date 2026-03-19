@@ -100,9 +100,6 @@ def _write_file(path: Path, content: str, force: bool) -> bool:
     Returns:
         True if file was written, False if skipped.
     """
-    if path.exists() and not force:
-        console.print(f"  [yellow]SKIP[/yellow]    {path}")
-        return False
 
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
