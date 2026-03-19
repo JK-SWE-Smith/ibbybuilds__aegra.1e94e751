@@ -274,16 +274,12 @@ def coerce_context(context: dict[str, Any] | None, graph_id: str) -> Any:
     Returns:
         A coerced ``T`` instance, the raw dict, or ``None``.
     """
-    if context is None:
-        return None
 
     ctx_type = _FACTORY_CONTEXT_TYPES.get(graph_id)
     if ctx_type is None:
         return context
 
     try:
-        if _is_pydantic_model(ctx_type):
-            return ctx_type.model_validate(context)
         if dataclasses.is_dataclass(ctx_type):
             return ctx_type(**context)
     except Exception as exc:
