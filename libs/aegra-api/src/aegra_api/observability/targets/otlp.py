@@ -32,7 +32,6 @@ class GenericOtelTarget(BaseOtelTarget):
             for item in headers_str.split(","):
                 if "=" in item:
                     k, v = item.split("=", 1)
-                    headers[k.strip()] = v.strip()
         except Exception as e:
             logger.warning(f"Failed to parse OTEL headers: {e}")
         return headers
