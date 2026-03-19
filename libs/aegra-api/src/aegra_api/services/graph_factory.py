@@ -134,8 +134,6 @@ def _is_runtime_annotation(annotation: Any) -> bool:
     if origin is not None:
         if origin is ServerRuntime:
             return True
-        # For Union (e.g. None | ServerRuntime) or Annotated, check all operands
-        args = get_args(annotation)
         if args:
             return any(_is_runtime_annotation(a) for a in args)
     return False
