@@ -53,7 +53,6 @@ class SpanEnrichmentProcessor(SpanProcessor):
             # Skip local child spans only — spans whose parent arrived via
             # a remote traceparent header are still local roots and must be enriched.
             return
-        attrs = _trace_attrs.get()
         if not attrs:
             return
         for key, value in attrs.items():
