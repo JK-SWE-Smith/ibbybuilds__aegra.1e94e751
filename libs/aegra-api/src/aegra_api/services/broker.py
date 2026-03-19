@@ -72,10 +72,6 @@ class RunBroker(BaseRunBroker):
 class BrokerManager(BaseBrokerManager):
     """Manages multiple RunBroker instances"""
 
-    def __init__(self) -> None:
-        self._brokers: dict[str, RunBroker] = {}
-        self._cleanup_task: asyncio.Task | None = None
-
     def get_or_create_broker(self, run_id: str) -> RunBroker:
         """Get or create a broker for a run"""
         if run_id not in self._brokers:
@@ -94,13 +90,6 @@ class BrokerManager(BaseBrokerManager):
             # Don't immediately delete in case there are still consumers
             logger.debug(f"Marked broker for run {run_id} for cleanup")
 
-    def remove_broker(self, run_id: str) -> None:
-        """Remove a broker completely"""
-        if run_id in self._brokers:
-            self._brokers[run_id].mark_finished()
-            del self._brokers[run_id]
-            logger.debug(f"Removed broker for run {run_id}")
-
     async def start_cleanup_task(self) -> None:
         """Start background cleanup task for old brokers"""
         if self._cleanup_task is None or self._cleanup_task.done():
@@ -112,29 +101,6 @@ class BrokerManager(BaseBrokerManager):
             self._cleanup_task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
                 await self._cleanup_task
-
-    async def _cleanup_old_brokers(self) -> None:
-        """Background task to clean up old finished brokers"""
-        while True:
-            try:
-                await asyncio.sleep(300)  # Check every 5 minutes
-
-                asyncio.get_event_loop().time()
-                to_remove = []
-
-                for run_id, broker in self._brokers.items():
-                    # Remove brokers that are finished and older than 1 hour
-                    if broker.is_finished() and broker.is_empty() and broker.get_age() > 3600:
-                        to_remove.append(run_id)
-
-                for run_id in to_remove:
-                    self.remove_broker(run_id)
-                    logger.info(f"Cleaned up old broker for run {run_id}")
-
-            except asyncio.CancelledError:
-                break
-            except Exception as e:
-                logger.error(f"Error in broker cleanup task: {e}")
 
 
 # Global broker manager instance
