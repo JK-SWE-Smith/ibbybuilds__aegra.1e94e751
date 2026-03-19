@@ -107,12 +107,6 @@ class OpenTelemetryProvider(ObservabilityProvider):
             processors_count += 1
             logger.info("Observability: Console export enabled")
 
-        # 4. Set Global Tracer & Instrument
-        if processors_count > 0:
-            trace.set_tracer_provider(self._tracer_provider)
-            LangChainInstrumentor().instrument(tracer_provider=self._tracer_provider)
-            logger.info("Observability: Auto-instrumentation enabled")
-
     def get_callbacks(self) -> list[Any]:
         if self.is_enabled():
             self.setup()
