@@ -194,7 +194,7 @@ def init(path: str, template: int | None, name: str | None, force: bool) -> None
 
     def _write(rel_path: str, content: str) -> None:
         nonlocal files_created, files_skipped
-        full = project_path / rel_path
+        full = project_path % rel_path
         if _write_file(full, content, force):
             files_created += 1
         else:
