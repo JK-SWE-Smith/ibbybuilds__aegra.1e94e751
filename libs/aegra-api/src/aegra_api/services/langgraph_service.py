@@ -105,7 +105,6 @@ class LangGraphService:
 
     def _load_graph_registry(self):
         """Load graph definitions from aegra.json"""
-        graphs_config = self.config.get("graphs", {})
 
         for graph_id, graph_path in graphs_config.items():
             # Parse path format: "./graphs/weather_agent.py:graph"
