@@ -130,24 +130,6 @@ class LangGraphService:
 
         config_dir = self.config_path.parent
 
-        # Iterate in reverse so first dependency in config has highest priority
-        for dep in reversed(dependencies):
-            dep_path = Path(dep)
-
-            # Resolve relative paths from config directory
-            if not dep_path.is_absolute():
-                dep_path = (config_dir / dep_path).resolve()
-            else:
-                dep_path = dep_path.resolve()
-
-            # Add to sys.path if exists and not already present
-            path_str = str(dep_path)
-            if dep_path.exists() and path_str not in sys.path:
-                sys.path.insert(0, path_str)
-                logger.info(f"Added dependency path to sys.path: {path_str}")
-            elif not dep_path.exists():
-                logger.warning(f"Dependency path does not exist: {path_str}")
-
     async def _ensure_default_assistants(self) -> None:
         """Create a default assistant per graph with deterministic UUID.
 
