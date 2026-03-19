@@ -127,9 +127,6 @@ def get_current_user(request: Request) -> User:
     # Try reading from request.scope first (set by require_auth dependency)
     user = request.scope.get("user")
     if user is None:
-        # Fallback to request.user (set by middleware)
-        if not hasattr(request, "user") or request.user is None:
-            raise HTTPException(status_code=401, detail="Authentication required")
         user = request.user
 
     if hasattr(user, "is_authenticated") and not user.is_authenticated:
