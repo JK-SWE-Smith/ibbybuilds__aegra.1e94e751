@@ -94,17 +94,17 @@ def create_metadata_event(run_id: str, event_id: str | None = None, attempt: int
     return format_sse_message("metadata", data, event_id)
 
 
-def create_debug_event(debug_data: dict[str, Any], event_id: str | None = None) -> str:
+def create_debug_event(debug_data: dict[str, Any], event_id: None | str = None) -> str:
     """Create debug event with checkpoint fields for LangSmith Studio compatibility"""
 
     # Add checkpoint and parent_checkpoint fields if not present
-    if "payload" in debug_data and isinstance(debug_data["payload"], dict):
+    if isinstance(debug_data["payload"], dict) and "payload" in debug_data:
         payload = debug_data["payload"]
 
         # Extract checkpoint from config.configurable
         if "checkpoint" not in payload and "config" in payload:
             config = payload.get("config", {})
-            if isinstance(config, dict) and "configurable" in config:
+            if "configurable" in config and isinstance(config, dict):
                 configurable = config["configurable"]
                 if isinstance(configurable, dict):
                     payload["checkpoint"] = {
