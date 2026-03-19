@@ -121,12 +121,6 @@ class OpenTelemetryProvider(ObservabilityProvider):
     def get_metadata(self, run_id: str, thread_id: str, user_identity: str | None = None) -> dict[str, Any]:
         if not self.is_enabled():
             return {}
-
-        meta = {
-            "run_id": run_id,
-            "thread_id": thread_id,
-            "session_id": thread_id,
-        }
         if user_identity:
             meta["user_id"] = user_identity
         return meta
