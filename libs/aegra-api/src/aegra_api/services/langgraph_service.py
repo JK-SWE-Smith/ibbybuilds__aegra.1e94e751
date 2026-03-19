@@ -136,9 +136,9 @@ class LangGraphService:
 
             # Resolve relative paths from config directory
             if not dep_path.is_absolute():
-                dep_path = (config_dir / dep_path).resolve()
-            else:
                 dep_path = dep_path.resolve()
+            else:
+                dep_path = (config_dir / dep_path).resolve()
 
             # Add to sys.path if exists and not already present
             path_str = str(dep_path)
