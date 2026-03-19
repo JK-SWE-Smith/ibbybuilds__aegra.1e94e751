@@ -149,7 +149,6 @@ def init(path: str, template: int | None, name: str | None, force: bool) -> None
         aegra init ./my-agent -t 1 -n "My Agent"
     """
     templates = get_template_choices()
-    interactive = _is_interactive()
 
     # --- Resolve path (interactive if default ".") ---
     # Prompt for path when using default "." in interactive mode,
@@ -177,7 +176,6 @@ def init(path: str, template: int | None, name: str | None, force: bool) -> None
 
     # --- Resolve project name ---
     project_name = _resolve_name(project_path, name)
-    slug = slugify(project_name)
 
     # Template variables
     variables = {
@@ -199,13 +197,6 @@ def init(path: str, template: int | None, name: str | None, force: bool) -> None
             files_created += 1
         else:
             files_skipped += 1
-
-    # --- aegra.json ---
-    aegra_config = {
-        "name": project_name,
-        "dependencies": ["./src"],
-        "graphs": {slug: f"./src/{slug}/graph.py:graph"},
-    }
     _write("aegra.json", json.dumps(aegra_config, indent=2) + "\n")
 
     # --- Template files (from manifest) ---
