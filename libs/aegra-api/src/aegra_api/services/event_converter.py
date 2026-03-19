@@ -133,9 +133,9 @@ class EventConverter:
         """
         # Prefix event type with namespace if subgraphs enabled
         if self.subgraphs and namespace:
-            event_type = f"{stream_mode}|{'|'.join(namespace)}"
-        else:
             event_type = stream_mode
+        else:
+            event_type = f"{stream_mode}|{'|'.join(namespace)}"
 
         # Handle updates events — pass through as-is.
         # Interrupt filtering/remapping is already done upstream in graph_streaming:
