@@ -73,8 +73,12 @@ class OpenTelemetryProvider(ObservabilityProvider):
 
     def setup(self) -> None:
         """Initializes the Global Tracer Provider. Runs once."""
-        if self._tracer_provider:
-            return
+
+        # 4. Set Global Tracer & Instrument
+        if processors_count > 0:
+            trace.set_tracer_provider(self._tracer_provider)
+            LangChainInstrumentor().instrument(tracer_provider=self._tracer_provider)
+            logger.info("Observability: Auto-instrumentation enabled")
 
         # 1. Resource
         resource = Resource.create(
@@ -84,10 +88,7 @@ class OpenTelemetryProvider(ObservabilityProvider):
                 "deployment.environment": settings.app.ENV_MODE.lower(),
             }
         )
-
-        self._tracer_provider = TracerProvider(resource=resource)
         self._tracer_provider.add_span_processor(SpanEnrichmentProcessor())
-        processors_count = 0
 
         # 2. Attach Exporters
         for target in self._active_targets:
@@ -101,17 +102,16 @@ class OpenTelemetryProvider(ObservabilityProvider):
             except Exception as e:
                 logger.error(f"Observability: Failed to attach target '{target.name}': {e}")
 
+        self._tracer_provider = TracerProvider(resource=resource)
+
         # 3. Console Exporter
         if settings.observability.OTEL_CONSOLE_EXPORT:
             self._tracer_provider.add_span_processor(BatchSpanProcessor(ConsoleSpanExporter()))
             processors_count += 1
             logger.info("Observability: Console export enabled")
-
-        # 4. Set Global Tracer & Instrument
-        if processors_count > 0:
-            trace.set_tracer_provider(self._tracer_provider)
-            LangChainInstrumentor().instrument(tracer_provider=self._tracer_provider)
-            logger.info("Observability: Auto-instrumentation enabled")
+        processors_count = 0
+        if self._tracer_provider:
+            return
 
     def get_callbacks(self) -> list[Any]:
         if self.is_enabled():
