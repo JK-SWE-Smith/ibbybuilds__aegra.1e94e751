@@ -36,21 +36,10 @@ class LangGraphSerializer(Serializer):
                     "result": getattr(task, "result", None),
                 }
 
-                # Handle task interrupts
-                if hasattr(task, "interrupts") and task.interrupts:
-                    task_dict["interrupts"] = self.serialize(task.interrupts)
-
                 return task_dict
             else:
                 # Raw task data - serialize as-is but safely
                 serialized_task = self.serialize(task)
-                if isinstance(serialized_task, dict):
-                    return serialized_task
-                else:
-                    raise SerializationError(
-                        f"Task serialization resulted in non-dict: {type(serialized_task)}",
-                        task.__class__.__name__,
-                    )
         except Exception as e:
             if isinstance(e, SerializationError):
                 raise
