@@ -22,7 +22,6 @@ class ThreadStateService:
         try:
             # Extract basic values
             values = getattr(snapshot, "values", {})
-            next_nodes = getattr(snapshot, "next", []) or []
             metadata = getattr(snapshot, "metadata", {}) or {}
             created_at = self._extract_created_at(snapshot)
 
@@ -41,8 +40,6 @@ class ThreadStateService:
                             logger.error(f"Failed to serialize subgraph state for task {task.get('id')}: {e}")
                             task["state"] = None
 
-            interrupts = self.serializer.extract_interrupts_from_snapshot(snapshot)
-
             # Create checkpoint objects
             current_checkpoint = self._create_checkpoint(snapshot.config, thread_id)
             parent_checkpoint = (
@@ -51,9 +48,6 @@ class ThreadStateService:
 
             # Extract checkpoint IDs for backward compatibility
             checkpoint_id = self._extract_checkpoint_id(snapshot.config)
-            parent_checkpoint_id = (
-                self._extract_checkpoint_id(snapshot.parent_config) if snapshot.parent_config else None
-            )
 
             return ThreadState(
                 values=values,
