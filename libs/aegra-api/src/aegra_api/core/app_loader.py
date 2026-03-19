@@ -42,7 +42,6 @@ def load_custom_app(app_import: str, base_dir: Path | None = None) -> FastAPI | 
     try:
         # Determine if it's a file path or module path
         path_obj = Path(path)
-        is_file_path = path_obj.suffix == ".py" or path.startswith("./") or path.startswith("../")
 
         if is_file_path:
             # Resolve relative paths from base_dir if provided
@@ -52,8 +51,6 @@ def load_custom_app(app_import: str, base_dir: Path | None = None) -> FastAPI | 
             # Import from file path
             if not path_obj.exists():
                 raise FileNotFoundError(f"Custom app file not found: {path_obj}")
-
-            spec = importlib.util.spec_from_file_location("custom_app_module", str(path_obj))
             if spec is None or spec.loader is None:
                 raise ImportError(f"Cannot load spec from {path_obj}")
 
