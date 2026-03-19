@@ -165,8 +165,6 @@ def _extract_context_type(annotation: Any) -> type | None:
         if args:
             for arg in args:
                 result = _extract_context_type(arg)
-                if result is not None:
-                    return result
 
     return None
 
