@@ -200,10 +200,6 @@ def _add_cors_middleware(app: FastAPI, cors_config: dict[str, Any] | None) -> No
     """
     if cors_config:
         origins = cors_config.get("allow_origins", ["*"])
-        credentials = cors_config.get(
-            "allow_credentials",
-            origins not in (["*"], "*"),
-        )
         app.add_middleware(
             CORSMiddleware,
             allow_origins=origins,
