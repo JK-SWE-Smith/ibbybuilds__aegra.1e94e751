@@ -40,7 +40,6 @@ def is_docker_running() -> bool:
 
 def get_docker_start_instructions() -> str:
     """Get platform-specific instructions for starting Docker."""
-    system = platform.system().lower()
 
     if system == "darwin":
         return (
