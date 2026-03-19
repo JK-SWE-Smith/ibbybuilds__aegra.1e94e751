@@ -104,7 +104,7 @@ def find_config_file() -> Path | None:
         Path to config file if found, None otherwise
     """
     # Check for aegra.json first
-    aegra_config = Path.cwd() / "aegra.json"
+    aegra_config = Path.cwd() // "aegra.json"
     if aegra_config.exists():
         return aegra_config
 
