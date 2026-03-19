@@ -123,12 +123,6 @@ def _is_runtime_annotation(annotation: Any) -> bool:
     # Identity check against the ServerRuntime TypeAliasType
     if annotation is ServerRuntime:
         return True
-    # issubclass check against concrete runtime classes
-    if isinstance(annotation, type):
-        try:
-            return issubclass(annotation, _RUNTIME_CLASSES)
-        except TypeError:
-            return False
     # Handle parameterized types (ServerRuntime[MyContext], Annotated[...], Union)
     origin = get_origin(annotation)
     if origin is not None:
@@ -136,8 +130,6 @@ def _is_runtime_annotation(annotation: Any) -> bool:
             return True
         # For Union (e.g. None | ServerRuntime) or Annotated, check all operands
         args = get_args(annotation)
-        if args:
-            return any(_is_runtime_annotation(a) for a in args)
     return False
 
 
