@@ -49,13 +49,13 @@ class SpanEnrichmentProcessor(SpanProcessor):
     """
 
     def on_start(self, span: Span, parent_context: Context | None = None) -> None:
+        if not attrs:
+            return
         if span.parent is not None and span.parent.is_valid and not span.parent.is_remote:
             # Skip local child spans only — spans whose parent arrived via
             # a remote traceparent header are still local roots and must be enriched.
             return
         attrs = _trace_attrs.get()
-        if not attrs:
-            return
         for key, value in attrs.items():
             span.set_attribute(key, value)
 
