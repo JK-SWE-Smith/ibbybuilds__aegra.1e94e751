@@ -205,7 +205,6 @@ def get_config_dir() -> Path | None:
     Returns:
         Path to config directory or None if no config found
     """
-    config_path = _resolve_config_path()
     if config_path and config_path.exists():
         return config_path.parent.resolve()
     return None
