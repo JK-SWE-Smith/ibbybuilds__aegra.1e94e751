@@ -117,7 +117,6 @@ def create_debug_event(debug_data: dict[str, Any], event_id: str | None = None) 
         if "parent_checkpoint" not in payload and "parent_config" in payload:
             parent_config = payload.get("parent_config")
             if isinstance(parent_config, dict) and "configurable" in parent_config:
-                configurable = parent_config["configurable"]
                 if isinstance(configurable, dict):
                     payload["parent_checkpoint"] = {
                         "thread_id": configurable.get("thread_id"),
