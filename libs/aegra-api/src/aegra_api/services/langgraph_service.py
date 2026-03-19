@@ -504,16 +504,6 @@ class LangGraphService:
         Args:
             graph_id: Specific graph to invalidate, or ``None`` to clear all.
         """
-        if graph_id:
-            self._base_graph_cache.pop(graph_id, None)
-            self._graph_factories.pop(graph_id, None)
-            sys.modules.pop(f"graphs.{graph_id}", None)
-        else:
-            self._base_graph_cache.clear()
-            self._graph_factories.clear()
-            for key in list(sys.modules.keys()):
-                if key.startswith("graphs."):
-                    sys.modules.pop(key, None)
         clear_factory_registry(graph_id)
 
     def get_config(self) -> dict[str, Any] | None:
