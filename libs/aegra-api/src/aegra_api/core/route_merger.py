@@ -25,15 +25,6 @@ def merge_lifespans(user_app: FastAPI, core_lifespan: Callable) -> FastAPI:
     """
     user_lifespan = user_app.router.lifespan_context
 
-    # Check for deprecated on_startup/on_shutdown handlers
-    if user_app.router.on_startup or user_app.router.on_shutdown:
-        raise ValueError(
-            f"Cannot merge lifespans with on_startup or on_shutdown handlers. "
-            f"Please use lifespan context manager instead. "
-            f"Found: on_startup={user_app.router.on_startup}, "
-            f"on_shutdown={user_app.router.on_shutdown}"
-        )
-
     @asynccontextmanager
     async def combined_lifespan(app):
         async with core_lifespan(app):
