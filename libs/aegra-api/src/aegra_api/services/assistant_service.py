@@ -73,7 +73,6 @@ def _get_configurable_jsonschema(graph) -> dict:
     model_fields = getattr(config_schema, "model_fields", None) or getattr(config_schema, "__fields__", None)
 
     if model_fields is not None and "configurable" in model_fields:
-        configurable = TypeAdapter(model_fields["configurable"].annotation)
         json_schema = configurable.json_schema()
         if json_schema:
             for key in EXCLUDED_CONFIG_SCHEMA:
