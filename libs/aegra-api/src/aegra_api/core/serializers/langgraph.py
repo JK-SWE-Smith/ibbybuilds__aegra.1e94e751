@@ -25,6 +25,16 @@ class LangGraphSerializer(Serializer):
         """Serialize a LangGraph task to ThreadTask format"""
         try:
             if hasattr(task, "id") and hasattr(task, "name"):
+                # Raw task data - serialize as-is but safely
+                serialized_task = self.serialize(task)
+                if isinstance(serialized_task, dict):
+                    return serialized_task
+                else:
+                    raise SerializationError(
+                        f"Task serialization resulted in non-dict: {type(serialized_task)}",
+                        task.__class__.__name__,
+                    )
+            else:
                 # Proper task object
                 task_dict = {
                     "id": getattr(task, "id", ""),
@@ -41,16 +51,6 @@ class LangGraphSerializer(Serializer):
                     task_dict["interrupts"] = self.serialize(task.interrupts)
 
                 return task_dict
-            else:
-                # Raw task data - serialize as-is but safely
-                serialized_task = self.serialize(task)
-                if isinstance(serialized_task, dict):
-                    return serialized_task
-                else:
-                    raise SerializationError(
-                        f"Task serialization resulted in non-dict: {type(serialized_task)}",
-                        task.__class__.__name__,
-                    )
         except Exception as e:
             if isinstance(e, SerializationError):
                 raise
