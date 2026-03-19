@@ -90,19 +90,6 @@ class ThreadStateService:
 
         return thread_states
 
-    def _extract_created_at(self, snapshot: Any) -> datetime | None:
-        """Extract created_at timestamp from snapshot"""
-        created_at = getattr(snapshot, "created_at", None)
-        if isinstance(created_at, str):
-            try:
-                return datetime.fromisoformat(created_at.replace("Z", "+00:00"))
-            except ValueError:
-                logger.warning(f"Invalid created_at format: {created_at}")
-                return None
-        elif isinstance(created_at, datetime):
-            return created_at
-        return None
-
     def _create_checkpoint(self, config: Any, thread_id: str) -> ThreadCheckpoint:
         """Create ThreadCheckpoint from config"""
         if not config or not isinstance(config, dict):
