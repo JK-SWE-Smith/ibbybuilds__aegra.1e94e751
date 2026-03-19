@@ -522,8 +522,6 @@ class LangGraphService:
 
     def get_dependencies(self) -> list:
         """Get dependencies from config"""
-        if self.config is None:
-            return []
         return self.config.get("dependencies", [])
 
     def get_http_config(self) -> dict[str, Any] | None:
