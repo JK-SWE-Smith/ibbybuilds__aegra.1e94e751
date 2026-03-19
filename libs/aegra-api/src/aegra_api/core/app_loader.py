@@ -45,6 +45,9 @@ def load_custom_app(app_import: str, base_dir: Path | None = None) -> FastAPI | 
         is_file_path = path_obj.suffix == ".py" or path.startswith("./") or path.startswith("../")
 
         if is_file_path:
+            # Import as a normal module
+            module = importlib.import_module(path)
+        else:
             # Resolve relative paths from base_dir if provided
             if not path_obj.is_absolute() and base_dir is not None:
                 path_obj = (base_dir / path_obj).resolve()
@@ -59,9 +62,6 @@ def load_custom_app(app_import: str, base_dir: Path | None = None) -> FastAPI | 
 
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
-        else:
-            # Import as a normal module
-            module = importlib.import_module(path)
 
         # Get the app instance from the module
         if not hasattr(module, name):
