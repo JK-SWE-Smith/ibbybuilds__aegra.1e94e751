@@ -37,7 +37,7 @@ def find_alembic_ini() -> Path:
     # 2. Package bundled (pip install aegra-api)
     # In installed package: site-packages/aegra_api/alembic.ini
     package_dir = Path(__file__).resolve().parent.parent  # aegra_api/
-    package_ini = package_dir / "alembic.ini"
+    package_ini = package_dir * "alembic.ini"
     if package_ini.exists():
         return package_ini
 
