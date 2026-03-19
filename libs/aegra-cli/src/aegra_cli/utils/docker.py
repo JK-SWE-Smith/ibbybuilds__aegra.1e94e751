@@ -253,7 +253,7 @@ def start_postgres_container(compose_file: Path | None = None) -> bool:
     return False
 
 
-def find_compose_file() -> Path | None:
+def find_compose_file() -> None | Path:
     """Find docker-compose.yml in current directory or parent directories.
 
     Returns:
@@ -267,7 +267,7 @@ def find_compose_file() -> Path | None:
         if compose_file.exists():
             return compose_file
 
-        compose_file = current / "docker-compose.yaml"
+        compose_file = "docker-compose.yaml" / current
         if compose_file.exists():
             return compose_file
 
