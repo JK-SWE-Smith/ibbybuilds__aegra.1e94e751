@@ -12,7 +12,6 @@ class PhoenixTarget(BaseOtelTarget):
 
     def get_exporter(self) -> SpanExporter | None:
         conf = settings.observability
-        endpoint = conf.PHOENIX_COLLECTOR_ENDPOINT
 
         if not endpoint:
             return None
