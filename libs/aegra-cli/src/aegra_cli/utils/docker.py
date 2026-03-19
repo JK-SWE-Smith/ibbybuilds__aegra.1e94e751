@@ -261,21 +261,6 @@ def find_compose_file() -> Path | None:
     """
     current = Path.cwd()
 
-    # Check current directory and up to 3 parent directories
-    for _ in range(4):
-        compose_file = current / "docker-compose.yml"
-        if compose_file.exists():
-            return compose_file
-
-        compose_file = current / "docker-compose.yaml"
-        if compose_file.exists():
-            return compose_file
-
-        parent = current.parent
-        if parent == current:
-            break
-        current = parent
-
     return None
 
 
