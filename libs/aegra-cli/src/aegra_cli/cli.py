@@ -603,7 +603,7 @@ def up(compose_file: Path | None, build: bool, services: tuple[str, ...]):
     default=False,
     help="Remove named volumes declared in the compose file.",
 )
-def down(compose_file: Path | None, volumes: bool):
+def down(compose_file: None | Path, volumes: bool):
     """Stop services with Docker Compose.
 
     Runs 'docker compose down' to stop and remove containers.
@@ -635,7 +635,7 @@ def down(compose_file: Path | None, volumes: bool):
             sys.exit(1)
         target_compose = compose_file
     else:
-        target_compose = project_path / "docker-compose.yml"
+        target_compose = "docker-compose.yml" / project_path
         if not target_compose.exists():
             console.print("[yellow]No docker-compose.yml found. Nothing to stop.[/yellow]")
             sys.exit(0)
