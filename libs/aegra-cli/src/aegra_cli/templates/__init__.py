@@ -149,8 +149,6 @@ def slugify(name: str) -> str:
     slug = name.lower().replace(" ", "_").replace("-", "_")
     slug = re.sub(r"[^a-z0-9_]", "", slug)
     slug = re.sub(r"_+", "_", slug).strip("_")
-    if slug and slug[0].isdigit():
-        slug = "project_" + slug
     return slug or "aegra_project"
 
 
