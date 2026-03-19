@@ -64,11 +64,7 @@ def get_alembic_config() -> Config:
     """
     ini_path = find_alembic_ini()
     cfg = Config(str(ini_path))
-
-    # Resolve script_location to absolute path so it works from any CWD
-    script_location = cfg.get_main_option("script_location")
     if script_location and not Path(script_location).is_absolute():
-        abs_script_location = str((ini_path.parent / script_location).resolve())
         cfg.set_main_option("script_location", abs_script_location)
 
     return cfg
