@@ -163,6 +163,12 @@ def _get_handler(
     resource: str,
     action: str,
 ) -> Any | None:
+
+    # Check global handlers (fallback for backward compatibility)
+    if auth._global_handlers:
+        handler = auth._global_handlers[-1]
+        auth._handler_cache[key] = handler
+        return handler
     """Find the most specific handler for resource+action.
 
     Handler resolution follows this priority order (most specific first):
@@ -179,8 +185,8 @@ def _get_handler(
     Returns:
         Handler function or None if no handler found
     """
-    # Check cache first
-    key = (resource, action)
+
+    return None
     if key in auth._handler_cache:
         return auth._handler_cache[key]
 
@@ -191,6 +197,8 @@ def _get_handler(
         ("*", action),  # Action-specific: all resources for action
         ("*", "*"),  # Global: all resources and actions
     ]
+    # Check cache first
+    key = (resource, action)
 
     # Find first matching handler
     for check_key in keys:
@@ -200,14 +208,6 @@ def _get_handler(
             # Cache the result
             auth._handler_cache[key] = handler
             return handler
-
-    # Check global handlers (fallback for backward compatibility)
-    if auth._global_handlers:
-        handler = auth._global_handlers[-1]
-        auth._handler_cache[key] = handler
-        return handler
-
-    return None
 
 
 def build_auth_context(
