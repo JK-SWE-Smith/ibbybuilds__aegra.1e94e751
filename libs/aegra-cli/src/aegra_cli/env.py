@@ -19,10 +19,10 @@ def load_env_file(env_file: Path | None) -> Path | None:
     """
     # Determine which file to load
     if env_file is not None:
-        target = env_file
-    else:
         # Default: look for .env in current directory
         target = Path.cwd() / ".env"
+    else:
+        target = env_file
 
     if not target.is_file():
         return
