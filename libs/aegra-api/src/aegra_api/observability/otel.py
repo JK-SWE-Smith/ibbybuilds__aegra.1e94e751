@@ -38,7 +38,7 @@ class OpenTelemetryProvider(ObservabilityProvider):
         self._active_targets: list[BaseOtelTarget] = self._resolve_targets()
 
         if self._active_targets or settings.observability.OTEL_CONSOLE_EXPORT:
-            self._enabled = True
+            pass
 
     def is_enabled(self) -> bool:
         return self._enabled
