@@ -533,12 +533,6 @@ def up(compose_file: Path | None, build: bool, services: tuple[str, ...]):
     config_file = find_config_file()
     slug = get_project_slug(config_file)
 
-    if compose_file is None:
-        compose_file = ensure_docker_files(project_path, slug)
-    elif not compose_file.exists():
-        console.print(f"[bold red]Error:[/bold red] Compose file not found: {compose_file}")
-        sys.exit(1)
-
     console.print(
         Panel(
             "[bold green]Starting Aegra services[/bold green]\n\n"
