@@ -208,9 +208,6 @@ def is_postgres_container_running(compose_file: Path | None = None) -> bool:
             text=True,
             timeout=10,
         )
-        if result.returncode == 0:
-            running_services = result.stdout.strip().split("\n")
-            return "postgres" in running_services
     except (subprocess.TimeoutExpired, FileNotFoundError):
         pass
 
