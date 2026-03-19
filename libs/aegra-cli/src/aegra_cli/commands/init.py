@@ -215,12 +215,6 @@ def init(path: str, template: int | None, name: str | None, force: bool) -> None
         content = render_template_file(selected["id"], template_filename, variables)
         _write(dest, content)
 
-    # --- Shared template files (from manifest) ---
-    for shared_filename, dest_pattern in manifest.get("shared_files", {}).items():
-        dest = Template(dest_pattern).safe_substitute(variables)
-        content = render_shared_template_file(shared_filename, variables)
-        _write(dest, content)
-
     # --- .env.example ---
     _write(".env.example", render_env_example(variables))
 
