@@ -323,15 +323,6 @@ def _process_stream_event(
     if mode == "debug":
         debug_type = chunk.get("type")
 
-        if debug_type == "checkpoint":
-            # Normalize checkpoint and invoke callback
-            normalized = _normalize_checkpoint_payload(chunk.get("payload"))
-            chunk["payload"] = normalized
-            on_checkpoint(normalized)
-        elif debug_type == "task_result":
-            # Forward task results to callback
-            on_task_result(chunk.get("payload"))
-
     # Handle messages mode
     if mode == "messages":
         if "messages-tuple" in stream_mode:
@@ -353,19 +344,6 @@ def _process_stream_event(
 
                 # Detect if this is a streaming chunk based on type/role indicators
                 has_chunk_indicator = "chunk" in msg_type or "chunk" in msg_role
-
-                if has_chunk_indicator:
-                    # Instantiate appropriate chunk class based on role
-                    if "ai" in msg_role:
-                        msg = AIMessageChunk(**msg_)  # type: ignore[arg-type]
-                    elif "tool" in msg_role:
-                        msg = ToolMessageChunk(**msg_)  # type: ignore[arg-type]
-                    else:
-                        msg = BaseMessageChunk(**msg_)  # type: ignore[arg-type]
-                    is_chunk_type = True
-                else:
-                    # Complete message - convert to proper message instance
-                    msg = convert_to_messages([msg_])[0]
             else:
                 msg = msg_
 
@@ -402,21 +380,6 @@ def _process_stream_event(
             results.append((f"{mode}|{ns_str}", chunk))
         else:
             results.append((mode, chunk))
-
-    # Special handling for interrupt events when updates mode not explicitly requested
-    elif mode == "updates" and only_interrupt_updates:
-        # Check if this update contains interrupt data
-        has_interrupt_data = (
-            isinstance(chunk, dict) and "__interrupt__" in chunk and len(chunk.get("__interrupt__", [])) > 0
-        )
-
-        if has_interrupt_data:
-            # Remap interrupt updates to values events for backward compatibility
-            if subgraphs and namespace:
-                ns_str = "|".join(namespace) if isinstance(namespace, (list, tuple)) else str(namespace)
-                results.append((f"values|{ns_str}", chunk))
-            else:
-                results.append(("values", chunk))
 
     return results if results else None
 
